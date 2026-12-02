@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen } from "lucide-react";
+import SeoContextLinks from "@/components/SeoContextLinks";
+import { SEO_PILLAR, seoLinksFor, seoResourceLinks } from "@/data/seoInternalLinks";
 
 const allArticles = [
   { title: "Complete Guide to Email Marketing Sri Lanka", path: "/email-marketing-guide-sri-lanka" },
@@ -50,11 +52,15 @@ interface RelatedArticlesProps {
 }
 
 const RelatedArticles = ({ currentPath, max = 3 }: RelatedArticlesProps) => {
-  const articles = allArticles
+  const seoContext = currentPath ? seoLinksFor(currentPath).length > 0 || currentPath === SEO_PILLAR.to : false;
+  const resources = seoContext ? seoResourceLinks.map((link) => ({ title: link.label, path: link.to })) : allArticles;
+  const articles = resources
     .filter((a) => a.path !== currentPath)
     .slice(0, max);
 
   return (
+    <>
+    {currentPath && seoContext && <SeoContextLinks route={currentPath} />}
     <div className="mt-10 pt-8 border-t border-border">
       <h3 className="font-heading text-lg font-bold text-foreground mb-4 flex items-center gap-2">
         <BookOpen className="w-5 h-5 text-accent" /> Related Resources
@@ -79,6 +85,7 @@ const RelatedArticles = ({ currentPath, max = 3 }: RelatedArticlesProps) => {
         </Link>
       </div>
     </div>
+    </>
   );
 };
 

@@ -7,6 +7,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { moneyPageBySlug, type MoneyPage } from "@/data/moneyServicePages";
 import { moneyExtras } from "@/data/moneyPageExtras";
 import { moneyGuides } from "@/data/moneyPageGuides";
+import SeoContextLinks from "@/components/SeoContextLinks";
+import { isSeoService, seoLinksFor } from "@/data/seoInternalLinks";
 
 const SITE = "https://buzzconnect.lk";
 const wa = (text: string) => `https://wa.me/94771437707?text=${encodeURIComponent(text)}`;
@@ -19,6 +21,8 @@ const Body = ({ page }: { page: MoneyPage }) => {
   const ex = moneyExtras[page.slug];
   const guide = moneyGuides[page.slug];
   const allFaqs = [...page.faqs, ...(ex?.faqs ?? [])];
+  const seoService = isSeoService(`/${page.slug}`);
+  const related = [...new Map([page.hub, ...page.related].filter((link) => link.to !== `/${page.slug}`).map((link) => [link.to, link])).values()];
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       <SEOHead
@@ -82,6 +86,7 @@ const Body = ({ page }: { page: MoneyPage }) => {
           <div className="max-w-4xl space-y-4 text-muted-foreground leading-relaxed">
             {page.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
+          {seoLinksFor(`/${page.slug}`).length > 0 && <SeoContextLinks route={`/${page.slug}`} />}
           {ex && (
             <div className="mt-8 grid lg:grid-cols-2 gap-5">
               <div className="p-6 rounded-2xl bg-card border border-accent/30">
@@ -210,7 +215,7 @@ const Body = ({ page }: { page: MoneyPage }) => {
           <Label>Related</Label>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-2 mb-6">Related services</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[page.hub, ...page.related].map((s) => (
+            {(seoService ? related.filter((link) => !isSeoService(link.to) && link.to !== page.hub.to) : related).map((s) => (
               <Link key={s.to} to={s.to} className="flex items-center justify-between gap-3 p-5 rounded-2xl bg-card border border-border hover:border-accent/50 transition-colors">
                 <span className="font-medium">{s.label}</span>
                 <ArrowRight className="w-4 h-4 text-accent shrink-0" />

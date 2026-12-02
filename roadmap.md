@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] SEO internal links: topic-grouped hub, relevant service cross-links, article support and matching static HTML
 - [x] Money pages cluster: 10 new pages (web dev, SEO, SMS, social companies), price on request
 - [x] Internal link plan: header, footer, sideways links, article links, BB360 line
 - [ ] Outside the site (user): publish, resubmit sitemap, request indexing, Google Business Profile, directories

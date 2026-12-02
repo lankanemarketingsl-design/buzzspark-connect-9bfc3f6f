@@ -9,6 +9,7 @@ const SITE_URL = "https://buzzconnect.lk";
 import { additionalBB360Pages, BB360_SITE_URL, industryRouteById } from "./src/data/bb360IndustryRegistry";
 import { getIndustryCampaigns } from "./src/data/bb360IndustryCampaigns";
 import { privacyPolicyStaticHtml } from "./src/data/privacyPolicy";
+import { seoLinksStaticHtml, isSeoService } from "./src/data/seoInternalLinks";
 
 interface RouteSeoEntry {
   route: string;
@@ -267,9 +268,12 @@ const applyRouteSeo = (templateHtml: string, entry: RouteSeoEntry) => {
       parts.push(`<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`);
     }
   }
+  parts.push(seoLinksStaticHtml(entry.route));
   const seoBlock = `<div id="seo-content" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">${parts.join("")}</div>`;
   // Place AFTER #root so React hydration doesn't wipe it
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>${seoBlock}`);
+  html = isSeoService(entry.route)
+    ? html.replace('<div id="root"></div>', `<div id="root">${seoBlock}</div>`)
+    : html.replace('<div id="root"></div>', `<div id="root"></div>${seoBlock}`);
 
 
   return html;
