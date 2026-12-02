@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle, Target, Users, BarChart3, Megaphone, ArrowRight, Star, Zap, TrendingUp } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 import SocialClusterLinks from "@/components/SocialClusterLinks";
 import DigitalMarketingCTA from "@/components/DigitalMarketingCTA";
 
@@ -143,7 +144,8 @@ const BestSocialMediaMarketingCompanySriLanka = () => {
             { label: "paid social advertising", to: "/social-media-advertising-sri-lanka" },
           ]}
         />
-        <RelatedArticles />
+        <MoneyArticleLink before="Shortlisting agencies? Use our checklist for comparing" anchor="social media marketing companies in Sri Lanka" to="/social-media-marketing-companies-sri-lanka" />
+      <RelatedArticles />
           <DigitalMarketingCTA />
         </motion.div>
       </article>

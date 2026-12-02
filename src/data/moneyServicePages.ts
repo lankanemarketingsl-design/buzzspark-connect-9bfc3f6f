@@ -35,6 +35,7 @@ const webRelated: MoneyLink[] = [
   { label: "Website cost in Sri Lanka", to: "/website-cost-sri-lanka" },
   { label: "Web design Colombo", to: "/web-design-colombo" },
   { label: "SEO packages Sri Lanka", to: "/seo-packages-sri-lanka" },
+  { label: "SEO agency Sri Lanka", to: "/seo-agency-sri-lanka" },
 ];
 const seoRelated: MoneyLink[] = [
   { label: "SEO agency Sri Lanka", to: "/seo-agency-sri-lanka" },
@@ -42,6 +43,7 @@ const seoRelated: MoneyLink[] = [
   { label: "SEO services Sri Lanka", to: "/seo-services-sri-lanka" },
   { label: "SEO cost Sri Lanka", to: "/seo-cost-sri-lanka" },
   { label: "Web development company Sri Lanka", to: "/web-development-company-sri-lanka" },
+  { label: "New website and SEO cost", to: "/website-cost-sri-lanka" },
 ];
 const smsRelated: MoneyLink[] = [
   { label: "SMS gateway Sri Lanka", to: "/sms-gateway-sri-lanka" },
@@ -422,6 +424,7 @@ export const moneyServicePages: MoneyPage[] = [
       { label: "Social media management Sri Lanka", to: "/social-media-management-sri-lanka" },
       { label: "Best social media marketing company", to: "/best-social-media-marketing-company-sri-lanka" },
       { label: "Social media marketing cost", to: "/social-media-marketing-cost-sri-lanka" },
+      { label: "Social media campaigns Sri Lanka", to: "/social-media-campaigns-sri-lanka" },
     ],
     waText: "Hi Buzz Connect, I am comparing social media marketing companies.",
     serviceType: "Social Media Marketing",

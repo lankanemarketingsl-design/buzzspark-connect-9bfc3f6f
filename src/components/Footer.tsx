@@ -1,3 +1,4 @@
+import { moneyServicePages } from "@/data/moneyServicePages";
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import footerLogo from "@/assets/buzz-footer-logo.webp";
@@ -58,6 +59,10 @@ const Footer = () => {
               <li><Link to="/web-banner-advertising-sri-lanka" className="hover:text-accent transition-colors">Web Banner Advertising</Link></li>
               <li><Link to="/programmatic-advertising-sri-lanka" className="hover:text-accent transition-colors">Programmatic Advertising</Link></li>
               <li><Link to="/google-ads-sri-lanka" className="hover:text-accent transition-colors">Google Ads</Link></li>
+              <li className="pt-2 text-xs font-semibold uppercase tracking-wide text-primary-foreground/50">Web, SEO, SMS &amp; Social</li>
+              {moneyServicePages.map((p) => (
+                <li key={p.slug}><Link to={`/${p.slug}`} className="hover:text-accent transition-colors">{p.h1}</Link></li>
+              ))}
               <li><Link to="/brand-blast-360" className="hover:text-accent transition-colors font-semibold text-accent">⚡ Brand Blast 360</Link></li>
             </ul>
           </div>

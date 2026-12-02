@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Phone, Zap, Eye, DollarSign, BarChart3, Target, Users, Settings, TrendingUp, MessageSquare } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const BestSmsMarketingCompanySriLanka = () => {
   return (
@@ -216,7 +217,8 @@ const BestSmsMarketingCompanySriLanka = () => {
             and how to pick the right partner for your business.
           </p>
         </div>
-        <RelatedArticles currentPath="/best-sms-marketing-company-sri-lanka" />
+        <MoneyArticleLink before="Sending promotions to a large customer list? Start with our" anchor="bulk SMS service in Sri Lanka" to="/bulk-sms-sri-lanka" />
+      <RelatedArticles currentPath="/best-sms-marketing-company-sri-lanka" />
       </div>
     </ServicePageLayout>
   );

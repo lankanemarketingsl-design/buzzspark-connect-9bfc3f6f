@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import logo from "@/assets/buzz-logo.webp";
 import { bb360IndustryDirectory } from "@/data/bb360IndustryRegistry";
+import { moneyServicePages } from "@/data/moneyServicePages";
+
+const serviceItems = moneyServicePages.map((p) => ({ label: p.navLabel, path: `/${p.slug}` }));
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -178,6 +181,23 @@ const Navbar = () => {
                       {item.label}
                     </Link>
                   ))}
+                  <p className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground/50">
+                    Web, SEO, SMS &amp; Social Services
+                  </p>
+                  {serviceItems.map((item) => (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      onClick={() => setIndustryOpen(false)}
+                      className={`block px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+                        location.pathname === item.path
+                          ? "text-accent bg-navy-light/50"
+                          : "text-primary-foreground/80 hover:text-accent hover:bg-navy-light/30"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
                 <div className="flex flex-col">
                   <p className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground/50">
@@ -315,6 +335,19 @@ const Navbar = () => {
                         ? "text-accent bg-navy-light/50"
                         : "text-primary-foreground/80 hover:text-accent"
                     }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <p className="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground/50">
+                  Web, SEO, SMS &amp; Social Services
+                </p>
+                {serviceItems.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => { setMobileOpen(false); setMobileIndustryOpen(false); }}
+                    className="py-2 px-3 rounded-md text-sm font-medium text-primary-foreground/80 hover:text-accent"
                   >
                     {item.label}
                   </Link>

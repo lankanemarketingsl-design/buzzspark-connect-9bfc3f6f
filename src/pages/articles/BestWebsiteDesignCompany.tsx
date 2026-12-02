@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const BestWebsiteDesignCompany = () => {
   const jsonLd = [
@@ -175,7 +176,8 @@ const BestWebsiteDesignCompany = () => {
             and how to pick the right partner for your business.
           </p>
         </div>
-        <RelatedArticles currentPath="/best-website-design-company-sri-lanka" />
+        <MoneyArticleLink before="Planning a new site? Compare scope and budgets with our guide to" anchor="website cost in Sri Lanka" to="/website-cost-sri-lanka" />
+      <RelatedArticles currentPath="/best-website-design-company-sri-lanka" />
           </article>
         </div>
       </div>

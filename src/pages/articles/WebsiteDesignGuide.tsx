@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const WebsiteDesignGuide = () => {
   const jsonLd = [
@@ -185,7 +186,8 @@ const WebsiteDesignGuide = () => {
               </p>
             </section>
 
-            <RelatedArticles currentPath="/website-design-guide-sri-lanka" />
+            <MoneyArticleLink before="Need custom features, integrations or an online store? Talk to a" anchor="web development company in Sri Lanka" to="/web-development-company-sri-lanka" />
+      <RelatedArticles currentPath="/website-design-guide-sri-lanka" />
           </article>
         </div>
       </div>

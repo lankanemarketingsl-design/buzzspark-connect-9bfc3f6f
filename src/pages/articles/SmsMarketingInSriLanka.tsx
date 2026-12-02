@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const SmsMarketingInSriLanka = () => {
 
@@ -84,7 +85,8 @@ const SmsMarketingInSriLanka = () => {
             </Link>
           </div>
         </motion.article>
-        <RelatedArticles currentPath="/sms-marketing-in-sri-lanka" />
+        <MoneyArticleLink before="Connecting SMS to your own system for alerts or OTPs? Read about our" anchor="SMS gateway in Sri Lanka" to="/sms-gateway-sri-lanka" />
+      <RelatedArticles currentPath="/sms-marketing-in-sri-lanka" />
       </div>
     </ServicePageLayout>
   );

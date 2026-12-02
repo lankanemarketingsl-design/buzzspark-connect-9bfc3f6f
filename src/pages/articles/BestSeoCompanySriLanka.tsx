@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle, Search, BarChart3, Globe, Link2 } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const BestSeoCompanySriLanka = () => {
   return (
@@ -164,7 +165,8 @@ const BestSeoCompanySriLanka = () => {
             and how to pick the right partner for your business.
           </p>
         </div>
-        <RelatedArticles currentPath="/best-seo-company-sri-lanka" />
+        <MoneyArticleLink before="Ready to compare providers? See how our" anchor="SEO agency in Sri Lanka" to="/seo-agency-sri-lanka" />
+      <RelatedArticles currentPath="/best-seo-company-sri-lanka" />
       </div>
     </ServicePageLayout>
   );

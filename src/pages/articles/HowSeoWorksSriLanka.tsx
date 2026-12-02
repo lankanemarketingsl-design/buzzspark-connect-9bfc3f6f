@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, FileText, Settings, ExternalLink, Clock, Layers } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const HowSeoWorksSriLanka = () => {
   return (
@@ -170,7 +171,8 @@ const HowSeoWorksSriLanka = () => {
             and how to pick the right partner for your business.
           </p>
         </div>
-        <RelatedArticles currentPath="/how-seo-works-sri-lanka" />
+        <MoneyArticleLink before="Want this done for your site? Work with an experienced" anchor="search engine optimisation agency" to="/seo-agency-sri-lanka" />
+      <RelatedArticles currentPath="/how-seo-works-sri-lanka" />
       </div>
     </ServicePageLayout>
   );

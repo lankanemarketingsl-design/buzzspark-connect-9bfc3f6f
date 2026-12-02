@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, DollarSign, TrendingUp, Shield } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 
 const SeoCostSriLanka = () => {
   return (
@@ -141,7 +142,8 @@ const SeoCostSriLanka = () => {
             </Link>
           </div>
         </motion.article>
-        <RelatedArticles currentPath="/seo-cost-sri-lanka" />
+        <MoneyArticleLink before="To see what each level of work includes, compare our" anchor="SEO packages for Sri Lankan businesses" to="/seo-packages-sri-lanka" />
+      <RelatedArticles currentPath="/seo-cost-sri-lanka" />
       </div>
     </ServicePageLayout>
   );
