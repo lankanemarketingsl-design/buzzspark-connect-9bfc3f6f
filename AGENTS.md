@@ -17,3 +17,4 @@
 - Store campaign opt-in requests separately from opt-outs and sales leads with explicit channel consent and recorded notice evidence; admin review never automatically enrolls contacts or removes suppression records.
 - Money-keyword service pages (web dev, SEO, SMS, social companies) live in src/data/moneyServicePages.ts with one MoneyServicePage template; vite.config.ts parses the same file for static SEO, and hub pages only append MoneyHubLinks so ranking content stays unchanged.
 - Header Industries panel and footer list money service pages from moneyServicePages; articles link to them via MoneyArticleLink placed before RelatedArticles, so links stay additive and in sync.
+- Extra editorial content for money pages (takeaways, comparisons, checklists, extra FAQs, guide links) lives in src/data/moneyPageExtras.ts so the static SEO parser format of moneyServicePages.ts stays untouched.

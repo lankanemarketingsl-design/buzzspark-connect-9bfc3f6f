@@ -5,6 +5,7 @@ import NotFound from "@/pages/NotFound";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { moneyPageBySlug, type MoneyPage } from "@/data/moneyServicePages";
+import { moneyExtras } from "@/data/moneyPageExtras";
 
 const SITE = "https://buzzconnect.lk";
 const wa = (text: string) => `https://wa.me/94771437707?text=${encodeURIComponent(text)}`;
@@ -14,6 +15,8 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 
 const Body = ({ page }: { page: MoneyPage }) => {
   const canonical = `${SITE}/${page.slug}`;
+  const ex = moneyExtras[page.slug];
+  const allFaqs = [...page.faqs, ...(ex?.faqs ?? [])];
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       <SEOHead
@@ -40,7 +43,7 @@ const Body = ({ page }: { page: MoneyPage }) => {
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            mainEntity: allFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           },
         ]}
       />
@@ -77,6 +80,18 @@ const Body = ({ page }: { page: MoneyPage }) => {
           <div className="max-w-4xl space-y-4 text-muted-foreground leading-relaxed">
             {page.intro.map((p) => <p key={p}>{p}</p>)}
           </div>
+          {ex && (
+            <div className="mt-8 grid lg:grid-cols-2 gap-5">
+              <div className="p-6 rounded-2xl bg-card border border-accent/30">
+                <h3 className="font-heading font-semibold mb-3">Key takeaways</h3>
+                <ul className="space-y-2">{ex.takeaways.map((t) => <li key={t} className="flex gap-2 text-sm text-muted-foreground"><CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />{t}</li>)}</ul>
+              </div>
+              <div className="p-6 rounded-2xl bg-card border border-border">
+                <h3 className="font-heading font-semibold mb-3">Who this is for</h3>
+                <ul className="space-y-2">{ex.whoFor.map((t) => <li key={t} className="flex gap-2 text-sm text-muted-foreground"><CheckCircle2 className="w-4 h-4 text-accent mt-0.5 shrink-0" />{t}</li>)}</ul>
+              </div>
+            </div>
+          )}
         </section>
 
         <section>
@@ -128,11 +143,32 @@ const Body = ({ page }: { page: MoneyPage }) => {
           </ol>
         </section>
 
+        {ex && (
+          <section>
+            <Label>Compare</Label>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-2 mb-6">{ex.compare.heading}</h2>
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full text-sm text-left min-w-[560px]">
+                <thead className="bg-card"><tr>{ex.compare.cols.map((c) => <th key={c} scope="col" className="p-4 font-heading font-semibold">{c}</th>)}</tr></thead>
+                <tbody>{ex.compare.rows.map((r) => <tr key={r.join()} className="border-t border-border">{r.map((c, i) => <td key={i} className="p-4 text-muted-foreground">{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {ex && (
+          <section>
+            <Label>Checklist</Label>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-2 mb-6">Questions to ask before you hire</h2>
+            <ol className="max-w-4xl space-y-3 list-decimal pl-5 text-muted-foreground">{ex.checklist.map((c) => <li key={c}>{c}</li>)}</ol>
+          </section>
+        )}
+
         <section>
           <Label>FAQ</Label>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-2 mb-6">Frequently asked questions</h2>
           <Accordion type="single" collapsible className="max-w-4xl">
-            {page.faqs.map((f, i) => (
+            {allFaqs.map((f, i) => (
               <AccordionItem key={f.q} value={`faq-${i}`}>
                 <AccordionTrigger className="text-left font-heading">{f.q}</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
@@ -155,6 +191,13 @@ const Body = ({ page }: { page: MoneyPage }) => {
               </Link>
             ))}
           </div>
+          {ex && (
+            <>
+              <h3 className="font-heading text-xl font-semibold mt-10 mb-4">Helpful guides</h3>
+              <ul className="flex flex-wrap gap-3">{ex.guides.map((g) => <li key={g.to}><Link to={g.to} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">{g.label} <ArrowRight className="w-3.5 h-3.5" /></Link></li>)}</ul>
+            </>
+          )}
+          <p className="mt-8 text-xs text-muted-foreground">Last reviewed: December 2026 · Buzz Connect, Sri Lanka</p>
         </section>
       </div>
     </div>
