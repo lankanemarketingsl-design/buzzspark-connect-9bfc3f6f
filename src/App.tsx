@@ -250,6 +250,19 @@ const App = () => (
               <Route path="/sms-gateway-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/bulk-sms-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/social-media-marketing-companies-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/ai-seo-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/answer-engine-optimization-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/generative-engine-optimization-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/ai-visibility-check" element={<MoneyServicePage />} />
+              <Route path="/seo-audit-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/link-building-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/google-business-profile-optimization-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/local-seo-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/technical-seo-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/seo-content-writing-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/ecommerce-seo-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/hotel-seo-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/seo-company-colombo" element={<MoneyServicePage />} />
               <Route path="/social-media-packages-sri-lanka" element={<SocialMediaPackages />} />
               <Route path="/facebook-marketing-sri-lanka" element={<SocialClusterPage />} />
               <Route path="/instagram-marketing-sri-lanka" element={<SocialClusterPage />} />

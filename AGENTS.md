@@ -19,3 +19,4 @@
 - Header Industries panel and footer list money service pages from moneyServicePages; articles link to them via MoneyArticleLink placed before RelatedArticles, so links stay additive and in sync.
 - Extra editorial content for money pages (takeaways, comparisons, checklists, extra FAQs, guide links) lives in src/data/moneyPageExtras.ts so the static SEO parser format of moneyServicePages.ts stays untouched.
 - Long-form guide sections for money pages live in src/data/moneyPageGuides.ts; every guide link must point to an existing route.
+- SEO/AEO cluster pages (AI SEO, AEO, GEO, audit, local, technical, etc.) are entries in moneyServicePages.ts with hub /seo-sri-lanka; never merge, redirect or rename existing SEO URLs because they already earn impressions.
