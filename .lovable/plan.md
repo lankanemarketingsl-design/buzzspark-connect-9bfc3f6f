@@ -1,31 +1,35 @@
-# Next steps after the new service pages
+# Internal link plan for the new service pages
 
-## 1. Publish and get Google to find the pages (you)
-- Publish the site.
-- In Search Console: resubmit sitemap.xml, then use URL Inspection → Request indexing for the 10 new pages and /brand-blast-360.
+## Link map (hub and spoke)
+```text
+Home ──► Website Design hub ──► Web dev company, Web design packages, Ecommerce, Website cost, Web design Colombo
+     ──► SEO Services hub   ──► SEO agency, SEO packages
+     ──► SMS Marketing hub  ──► SMS gateway, Bulk SMS
+     ──► Social Media hub   ──► Social media marketing companies
+```
 
-## 2. Replace unconfirmed claims with real facts (needs your answers)
-- SMS: branded sender ID, network reach, integrations.
-- Web: payment gateway, domain/hosting included, delivery timelines.
-- SEO: typical time to see results.
-- Real project examples / client results for each new page (only real, approved ones).
+## What to add on the site
+1. Header: add the new pages under the existing services menu (Web, SEO, SMS, Social groups).
+2. Footer: add a "Services" column linking the 10 new pages with keyword-style names.
+3. Sideways links between related pages:
+   - Website cost ⇄ Web design packages ⇄ Web development company
+   - Ecommerce ⇄ Web development company
+   - Web design Colombo ⇄ Web design packages
+   - SEO agency ⇄ SEO packages; both ⇄ Website cost ("new site + SEO")
+   - SMS gateway ⇄ Bulk SMS
+   - Social media marketing companies ⇄ Social media packages and Social campaigns pages
+4. Articles and blog posts: add one natural in-text link from each relevant article to the matching new page (for example, advertising articles → social companies, SEO articles → SEO agency). Only add sentences; leave the existing copy as it is.
+5. Brand Blast 360 industry pages: one short "Need a website or SEO too?" line linking Web development company and SEO agency.
+6. Anchors: use varied, natural keywords (for example "web development company in Sri Lanka", "bulk SMS service"). Never link the same anchor to two pages.
 
-## 3. Build trust content on the new pages
-- Add a "Recent work" block per page using the real examples from step 2.
-- Add a short case study page for 2–3 projects, linked from the matching service pages.
-
-## 4. Supporting articles (new URLs only, existing ranking pages unchanged)
-- "How much does a website cost in Sri Lanka" guide → links to website cost page.
-- "SEO vs Google Ads for Sri Lankan businesses" → links to SEO agency page.
-- "Bulk SMS rules and best practice in Sri Lanka" → links to bulk SMS page.
-- "How to choose a social media agency in Sri Lanka" → links to social companies page.
-
-## 5. Measure after 4–6 weeks
-- Check Search Console positions for the new keywords and improve pages that get views but few clicks (titles and descriptions).
-
-## Outside the site (you)
-- Google Business Profile updated with these services, and listings on Sri Lankan business directories.
+## What you need to do (outside the site)
+1. Publish the site.
+2. Search Console: resubmit sitemap.xml, then request indexing for the 10 new pages.
+3. Send real details so unconfirmed claims can be fixed: SMS sender ID and networks, web hosting/domain/payment gateway and timelines, typical SEO result time.
+4. Share 2–3 real client projects for "Recent work" blocks.
+5. Update Google Business Profile with these services and list BuzzConnect on Sri Lankan business directories.
+6. Check positions again in 4–6 weeks.
 
 ## Technical details
-- Articles reuse the existing article layout, static SEO generation, sitemap and llms.txt.
-- Case studies stored in shared data so pages and static HTML use the same content.
+- Related links come from one shared link map in the service-page data, so pages and static HTML stay in sync.
+- Header and footer changes live in the existing navigation components; no change to the main text of existing ranking pages.
