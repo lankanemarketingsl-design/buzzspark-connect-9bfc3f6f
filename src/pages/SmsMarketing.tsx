@@ -1,3 +1,4 @@
+import MoneyHubLinks from "@/components/MoneyHubLinks";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { motion } from "framer-motion";
 import IndustryMarketingSection from "@/components/IndustryMarketingSection";
@@ -466,6 +467,7 @@ const SmsMarketing = () => {
       </motion.div>
       <RelatedArticles currentPath="/sms-marketing" />
       <DigitalMarketingCTA variant="alt" />
+      <MoneyHubLinks hub="/sms-marketing" />
     </ServicePageLayout>
   );
 };

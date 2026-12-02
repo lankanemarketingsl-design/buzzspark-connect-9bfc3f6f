@@ -1,3 +1,4 @@
+import MoneyHubLinks from "@/components/MoneyHubLinks";
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -249,6 +250,7 @@ const SocialMediaMarketing = () => {
       <Section className="text-center p-8 sm:p-12 gradient-hero text-primary-foreground rounded-md">
         <h2 className="text-3xl font-bold">Choose Your Next Step</h2><p className="text-primary-foreground/75 mt-3 max-w-2xl mx-auto">Request a campaign plan, talk to BuzzConnect now, or compare the available social media packages.</p><div className="flex flex-wrap justify-center gap-3 mt-7"><Button asChild variant="hero" size="lg"><a href="#campaign-plan">Get My Free Campaign Plan</a></Button><Button asChild variant="hero-outline" size="lg"><a href={waUrl} data-selected-service="Social Media Marketing" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></Button><Button asChild variant="hero-outline" size="lg"><Link to="/social-media-packages-sri-lanka">View Packages</Link></Button></div>
       </Section>
+      <MoneyHubLinks hub="/social-media-marketing-sri-lanka" />
     </ServicePageLayout>
   );
 };

@@ -158,6 +158,7 @@ import ProgrammaticAdvertising from "./pages/ProgrammaticAdvertising.tsx";
 import HomeServicesConstruction from "./pages/HomeServicesConstruction.tsx";
 import LeadFollowUpServices from "./pages/LeadFollowUpServices.tsx";
 import SocialClusterPage from "./pages/SocialClusterPage.tsx";
+import MoneyServicePage from "./pages/MoneyServicePage.tsx";
 import GlobalClientLogos from "@/components/GlobalClientLogos";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import AdminOptOuts from "./pages/AdminOptOuts.tsx";
@@ -239,6 +240,16 @@ const App = () => (
               <Route path="/lead-generation-sri-lanka" element={<LeadGeneration />} />
               <Route path="/lead-follow-up-services-sri-lanka" element={<LeadFollowUpServices />} />
               <Route path="/social-media-marketing-sri-lanka" element={<SocialMediaMarketing />} />
+              <Route path="/web-development-company-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/web-design-packages-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/ecommerce-website-development-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/website-cost-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/web-design-colombo" element={<MoneyServicePage />} />
+              <Route path="/seo-agency-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/seo-packages-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/sms-gateway-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/bulk-sms-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/social-media-marketing-companies-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/social-media-packages-sri-lanka" element={<SocialMediaPackages />} />
               <Route path="/facebook-marketing-sri-lanka" element={<SocialClusterPage />} />
               <Route path="/instagram-marketing-sri-lanka" element={<SocialClusterPage />} />

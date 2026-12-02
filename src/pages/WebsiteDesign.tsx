@@ -1,3 +1,4 @@
+import MoneyHubLinks from "@/components/MoneyHubLinks";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { motion } from "framer-motion";
 import { useMemo } from "react";
@@ -163,6 +164,7 @@ const WebsiteDesign = () => {
         </motion.div>
         <DigitalMarketingCTA />
       </div>
+      <MoneyHubLinks hub="/website-design-sri-lanka" />
     </ServicePageLayout>
   );
 };

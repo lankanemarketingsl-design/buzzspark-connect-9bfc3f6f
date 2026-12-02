@@ -82,8 +82,8 @@ interface ClusterSeo {
 
 // Social media cluster pages share one React template, so their SEO data is
 // parsed from the data file instead of from a literal <SEOHead /> block.
-const parseSocialClusterSeo = (projectRoot: string): Map<string, ClusterSeo> => {
-  const dataFile = path.join(projectRoot, "src", "data", "socialClusterPages.ts");
+const parseSocialClusterSeo = (projectRoot: string, fileName = "socialClusterPages.ts"): Map<string, ClusterSeo> => {
+  const dataFile = path.join(projectRoot, "src", "data", fileName);
   const map = new Map<string, ClusterSeo>();
   if (!fs.existsSync(dataFile)) return map;
   const content = fs.readFileSync(dataFile, "utf8");
@@ -132,6 +132,7 @@ const collectRouteSeo = (projectRoot: string): RouteSeoEntry[] => {
 
   const graphicDesignSeo = parseGraphicDesignSeo(projectRoot);
   const socialClusterSeo = parseSocialClusterSeo(projectRoot);
+  for (const [k, v] of parseSocialClusterSeo(projectRoot, "moneyServicePages.ts")) socialClusterSeo.set(k, v);
   const entries: RouteSeoEntry[] = [];
   const routeRegex = /<Route\s+path="([^"]+)"\s+element={<(\w+)\s*\/>}\s*\/>/g;
 

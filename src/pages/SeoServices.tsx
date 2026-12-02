@@ -1,3 +1,4 @@
+import MoneyHubLinks from "@/components/MoneyHubLinks";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { motion } from "framer-motion";
 import { CheckCircle, TrendingUp, DollarSign, Search, Settings, FileText, Target, Zap, BarChart3, Rocket, GraduationCap, Building2, Home, HelpCircle, Award, Star, Users, ArrowUpRight, Shield, Clock, Link2, Globe, Eye, MapPin, ShoppingCart, Briefcase, Phone } from "lucide-react";
@@ -919,6 +920,7 @@ const SeoServices = () => {
       </motion.div>
       <RelatedArticles currentPath="/seo-sri-lanka" />
       <DigitalMarketingCTA />
+      <MoneyHubLinks hub="/seo-sri-lanka" />
     </ServicePageLayout>
   );
 };
