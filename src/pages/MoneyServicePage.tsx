@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { moneyPageBySlug, type MoneyPage } from "@/data/moneyServicePages";
 import { moneyExtras } from "@/data/moneyPageExtras";
+import { moneyGuides } from "@/data/moneyPageGuides";
 
 const SITE = "https://buzzconnect.lk";
 const wa = (text: string) => `https://wa.me/94771437707?text=${encodeURIComponent(text)}`;
@@ -16,6 +17,7 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 const Body = ({ page }: { page: MoneyPage }) => {
   const canonical = `${SITE}/${page.slug}`;
   const ex = moneyExtras[page.slug];
+  const guide = moneyGuides[page.slug];
   const allFaqs = [...page.faqs, ...(ex?.faqs ?? [])];
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -106,6 +108,30 @@ const Body = ({ page }: { page: MoneyPage }) => {
             ))}
           </div>
         </section>
+
+        {guide && (
+          <section>
+            <Label>Guide</Label>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold mt-2 mb-2">{guide.heading}</h2>
+            <p className="text-sm text-muted-foreground mb-8">Also searched as: {guide.alsoSearched.join(" · ")}</p>
+            <div className="max-w-4xl space-y-10">
+              {guide.blocks.map((b) => (
+                <article key={b.h}>
+                  <h3 className="font-heading text-xl font-semibold mb-3">{b.h}</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">{b.p.map((t) => <p key={t}>{t}</p>)}</div>
+                  {b.links && (
+                    <p className="mt-3 text-sm">
+                      <span className="text-muted-foreground">Read more: </span>
+                      {b.links.map((l, i) => (
+                        <span key={l.to}>{i > 0 && " · "}<Link to={l.to} className="text-accent hover:underline">{l.label}</Link></span>
+                      ))}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <Label>Packages</Label>
