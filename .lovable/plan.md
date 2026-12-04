@@ -25,11 +25,27 @@ Research: Semrush, Sri Lanka market (lk), checked against the 204 pages already 
 3. /digital-marketing-packages-sri-lanka — package comparison (Starter / Growth / Dominate, price on request).
 4. /digital-marketing-agency-colombo — local intent, pairs with /web-design-colombo and /seo-company-colombo.
 5. /content-marketing-sri-lanka — blogs, articles, AEO-ready content; feeds SEO cluster.
-6. /influencer-marketing-sri-lanka — social cluster spoke (confirm you offer this).
+6. /influencer-marketing-sri-lanka — social cluster spoke.
 7. /video-production-sri-lanka — ads, reels, corporate video; links to video editing and animated video.
-8. /product-photography-sri-lanka — ecommerce and social content (confirm you offer this).
+8. /product-photography-sri-lanka — ecommerce and social content.
 9. /ai-marketing-sri-lanka — AI-assisted campaigns + AI search visibility; links to AI SEO, AEO, GEO.
-10. /media-buying-sri-lanka — buying across Meta, Google, programmatic, banners (PR agency page optional if you offer PR).
+10. /media-buying-sri-lanka — buying across Meta, Google, programmatic, banners (PR agency page can follow as #11).
+
+## URLs, titles and meta descriptions
+| # | URL | Title (≤60) | Meta description (≤155) |
+|---|---|---|---|
+| 1 | /digital-marketing-agency-sri-lanka | Digital Marketing Agency Sri Lanka \| BuzzConnect | Full-service digital marketing agency in Sri Lanka: social media, SEO, Google & Meta ads, SMS and email campaigns. Get a free plan on WhatsApp. |
+| 2 | /digital-marketing-services-sri-lanka | Digital Marketing Services in Sri Lanka \| BuzzConnect | Every digital marketing service in one place: SEO, social media, ads, content, video, SMS and email. See what is included and request a quote. |
+| 3 | /digital-marketing-packages-sri-lanka | Digital Marketing Packages Sri Lanka \| Starter to Dominate | Compare Starter, Growth and Dominate digital marketing packages for Sri Lankan businesses. Clear inclusions, price on request via WhatsApp. |
+| 4 | /digital-marketing-agency-colombo | Digital Marketing Agency in Colombo \| BuzzConnect | Colombo digital marketing agency for local leads: Google Business, local SEO, social media and ads targeted to Colombo customers. Talk to us today. |
+| 5 | /content-marketing-sri-lanka | Content Marketing Sri Lanka \| SEO & AI-Ready Content | Content marketing in Sri Lanka: blogs, guides, social posts and answer-ready content that ranks on Google and shows in AI search. Request a plan. |
+| 6 | /influencer-marketing-sri-lanka | Influencer Marketing Sri Lanka \| Creator Campaigns | Influencer marketing in Sri Lanka: creator selection, briefs, content approval and reporting for TikTok, Instagram and YouTube campaigns. |
+| 7 | /video-production-sri-lanka | Video Production Sri Lanka \| Ads, Reels & Corporate | Video production in Sri Lanka for ads, reels, product and corporate videos — script, shoot, edit and publish-ready formats. Get a quote. |
+| 8 | /product-photography-sri-lanka | Product Photography Sri Lanka \| Ecommerce & Social | Product photography in Sri Lanka for online stores, menus and social media: clean white-background, lifestyle and ad-ready images. |
+| 9 | /ai-marketing-sri-lanka | AI Marketing Sri Lanka \| AI Ads, Content & AI Search | AI marketing in Sri Lanka: AI-assisted ads, content and targeting, plus visibility in ChatGPT, Gemini and Google AI answers. Ask for a plan. |
+| 10 | /media-buying-sri-lanka | Media Buying Sri Lanka \| Meta, Google & Programmatic | Media buying in Sri Lanka across Meta, Google, TikTok, programmatic and web banners. Planned budgets, placements and clear reporting. |
+
+URL rules: lowercase, hyphens, ends in -sri-lanka (or city), no dates or IDs, permanent once published, self-canonical on buzzconnect.lk. Each H1 matches the main keyword, e.g. "Digital Marketing Agency in Sri Lanka".
 
 ## Internal link plan
 ```text
@@ -60,5 +76,3 @@ Research: Semrush, Sri Lanka market (lk), checked against the 204 pages already 
 - New entries in src/data/moneyServicePages.ts, extras in moneyPageExtras.ts, guides in moneyPageGuides.ts; social/advertising groups added to the shared internal-link data like seoInternalLinks.ts.
 - Routes in App.tsx (eager), static generation via existing vite.config.ts parser, sitemap.xml + llms.txt entries; existing sitemap test already enforces every money page is listed.
 
-## Needs your confirmation before publishing
-- Do you offer influencer marketing, product photography, video production and media buying (and PR)? Pages for services you don't sell will be dropped.
