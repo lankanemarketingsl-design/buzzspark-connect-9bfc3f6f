@@ -5,3 +5,5 @@
 - [x] Internal link plan: header, footer, sideways links, article links, BB360 line
 - [ ] Outside the site (user): publish, resubmit sitemap, request indexing, Google Business Profile, directories
 - [ ] Waiting on user: real SMS/web/SEO facts and 2–3 client projects for "Recent work"
+
+- [x] 10 new digital/social/AI/media-buying money pages with titles, metas, hub links, article links, sitemap and llms.txt

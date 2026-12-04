@@ -1,3 +1,4 @@
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -110,6 +111,7 @@ const DigitalMarketingTrendsSriLanka = () => {
           </section>
 
           <StrategyCallForm />
+          <MoneyArticleLink before="AI is one of the biggest shifts this year. Learn how" anchor="AI marketing in Sri Lanka" to="/ai-marketing-sri-lanka" after=" helps campaigns and AI search visibility." />
           <RelatedArticles currentPath="/digital-marketing-trends-sri-lanka" />
         </div>
       </article>

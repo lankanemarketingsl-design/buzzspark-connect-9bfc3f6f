@@ -21,3 +21,4 @@
 - Long-form guide sections for money pages live in src/data/moneyPageGuides.ts; every guide link must point to an existing route.
 - SEO/AEO cluster pages (AI SEO, AEO, GEO, audit, local, technical, etc.) are entries in moneyServicePages.ts with hub /seo-sri-lanka; never merge, redirect or rename existing SEO URLs because they already earn impressions.
 - Keep SEO topic groups and contextual destinations in seoInternalLinks.ts, consumed by hub, service, article and static HTML views; keep service fallbacks inside React's root so shared links remain crawlable without duplicate rendered H1s.
+- Digital marketing, social production and media-buying money pages use moneyServicePages hubs /digital-marketing-company-in-sri-lanka, /social-media-marketing-sri-lanka or /advertising-sri-lanka (not the SEO hub), so the strict SEO topic-group tests stay valid.

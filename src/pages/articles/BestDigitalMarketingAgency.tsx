@@ -1,3 +1,4 @@
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -435,6 +436,7 @@ const BestDigitalMarketingAgency = () => {
             and how to pick the right partner for your business.
           </p>
         </div>
+        <MoneyArticleLink before="Ready to compare options? See how our" anchor="digital marketing agency in Sri Lanka" to="/digital-marketing-agency-sri-lanka" after=" plans social, SEO and ads under one team." />
         <RelatedArticles currentPath="/best-digital-marketing-agency-sri-lanka" />
           </article>
         </div>

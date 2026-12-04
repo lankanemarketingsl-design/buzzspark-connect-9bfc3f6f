@@ -1,3 +1,4 @@
+import MoneyHubLinks from "@/components/MoneyHubLinks";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { motion } from "framer-motion";
 import {
@@ -1224,6 +1225,7 @@ const AdvertisingSriLanka = () => {
           </div>
         </motion.div>
 
+        <MoneyHubLinks hub="/advertising-sri-lanka" heading="Media buying and advertising services" />
         <RelatedArticles currentPath="/advertising-sri-lanka" max={4} />
       </article>
 

@@ -1,3 +1,4 @@
+import MoneyArticleLink from "@/components/MoneyArticleLink";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -119,6 +120,7 @@ const HowToChooseDigitalMarketingAgency = () => {
           </section>
 
           <StrategyCallForm />
+          <MoneyArticleLink before="Want to see every channel side by side? Browse our" anchor="digital marketing services in Sri Lanka" to="/digital-marketing-services-sri-lanka" after="." />
           <RelatedArticles currentPath="/how-to-choose-digital-marketing-agency-sri-lanka" />
         </div>
       </article>

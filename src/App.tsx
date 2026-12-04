@@ -263,6 +263,16 @@ const App = () => (
               <Route path="/ecommerce-seo-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/hotel-seo-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/seo-company-colombo" element={<MoneyServicePage />} />
+              <Route path="/digital-marketing-agency-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/digital-marketing-services-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/digital-marketing-packages-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/digital-marketing-agency-colombo" element={<MoneyServicePage />} />
+              <Route path="/content-marketing-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/influencer-marketing-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/video-production-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/product-photography-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/ai-marketing-sri-lanka" element={<MoneyServicePage />} />
+              <Route path="/media-buying-sri-lanka" element={<MoneyServicePage />} />
               <Route path="/social-media-packages-sri-lanka" element={<SocialMediaPackages />} />
               <Route path="/facebook-marketing-sri-lanka" element={<SocialClusterPage />} />
               <Route path="/instagram-marketing-sri-lanka" element={<SocialClusterPage />} />
