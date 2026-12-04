@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { moneyServicePages } from "./moneyServicePages";
 import { moneyExtras } from "./moneyPageExtras";
+import { moneyGuides } from "./moneyPageGuides";
 
 const app = readFileSync("src/App.tsx", "utf8");
 const routes = new Set(Array.from(app.matchAll(/<Route\s+path="([^"]+)"/g), (m) => m[1]));
@@ -11,7 +12,7 @@ describe("money service pages", () => {
     for (const page of moneyServicePages) {
       expect(routes.has(`/${page.slug}`), page.slug).toBe(true);
       const links = [page.hub, ...page.related, ...(moneyExtras[page.slug]?.guides ?? [])];
-      for (const l of links) expect(routes.has(l.to), `${page.slug} -> ${l.to}`).toBe(true);
+      for (const l of [...links, ...(moneyGuides[page.slug]?.blocks.flatMap((b) => b.links ?? []) ?? [])]) expect(routes.has(l.to), `${page.slug} -> ${l.to}`).toBe(true);
     }
   });
   it("keeps titles, descriptions and URLs unique and within search limits", () => {
