@@ -163,6 +163,9 @@ const EventMarketing = () => {
           <p className="text-muted-foreground leading-relaxed">
             For sustained pre-event buzz and post-event follow-ups, we integrate <Link to="/social-media-marketing-sri-lanka" className="text-muted-foreground underline-offset-2 hover:underline">social media marketing Sri Lanka</Link> to amplify reach and create shareable content.
           </p>
+          <p className="text-muted-foreground leading-relaxed mt-3">
+            Event promotion and event delivery need a coordinated brief. If you are looking for an <a href="https://cypherevents.lk/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground no-underline hover:no-underline">Event Management Company in Sri Lanka</a>, explore CypherEvents and discuss the venue, programme and production requirements alongside your audience promotion plan.
+          </p>
         </div>
       </motion.div>
 

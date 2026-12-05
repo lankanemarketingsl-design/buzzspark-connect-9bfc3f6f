@@ -92,6 +92,7 @@ const OnlineVsTraditionalAdvertising = () => {
             <ul className="space-y-2 my-4">
               <li>📺 Television, 📻 Radio, 📰 Newspaper & magazine, 🚏 Outdoor billboards, 📬 Direct mail leaflets</li>
             </ul>
+            <p>Live brand activations, corporate events and product launches can also connect offline experiences with online campaigns. For <a href="https://cypherevents.lk/event-management-sri-lanka" target="_blank" rel="noopener noreferrer" className="text-muted-foreground no-underline hover:no-underline">Event Management Sri Lanka</a>, explore CypherEvents and align the on-site programme with your invitations, registration page and post-event follow-up. Keep event delivery responsibilities separate from the advertising plan so both teams work towards the same audience goals.</p>
 
             <h2 className="font-heading text-2xl font-bold text-foreground mt-8 mb-4">What is Online Advertising?</h2>
             <p>See all online channels in our complete{" "}
