@@ -3,7 +3,7 @@ import { Globe, TrendingUp, Users, Zap } from "lucide-react";
 
 const AboutSection = () => {
   return (
-    <section id="aboutus" className="py-16 sm:py-20 bg-muted/50 relative overflow-hidden">
+    <section id="aboutus" className="home-about py-16 sm:py-20 bg-muted/50 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-80 h-80 bg-accent/[0.03] rounded-full blur-3xl translate-x-1/3 -translate-y-1/3" />
 
       <div className="container mx-auto px-4 relative z-10">

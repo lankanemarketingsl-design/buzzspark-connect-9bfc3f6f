@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const IntroductionSection = () => {
   return (
-    <section className="py-14 sm:py-16 bg-muted/30 relative overflow-hidden">
+    <section className="home-intro py-14 sm:py-16 bg-muted/30 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-0.5 rounded-full bg-gradient-to-r from-transparent via-accent to-transparent" />
 
       <div className="container mx-auto px-4">

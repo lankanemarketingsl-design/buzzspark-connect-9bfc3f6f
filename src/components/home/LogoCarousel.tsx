@@ -49,7 +49,7 @@ const row1 = logos.slice(0, 7);
 const row2 = logos.slice(7, 14);
 const row3 = logos.slice(14);
 
-const LogoCarousel = () => {
+const LogoCarousel = ({ homepage = false }: { homepage?: boolean }) => {
   const doubledRow1 = [...row1, ...row1];
   const doubledRow2 = [...row2, ...row2];
   const doubledRow3 = [...row3, ...row3];
@@ -86,9 +86,7 @@ const LogoCarousel = () => {
           </h2>
         </motion.div>
       </div>
-      {renderRow(doubledRow1)}
-      {renderRow(doubledRow2, true)}
-      {renderRow(doubledRow3)}
+      {homepage ? <div className="container mx-auto px-4"><div className="home-logo-grid">{logos.map((logo) => <div key={logo.name}><img src={logo.src} alt={logo.name} width={144} height={80} loading="lazy" /></div>)}</div></div> : <>{renderRow(doubledRow1)}{renderRow(doubledRow2, true)}{renderRow(doubledRow3)}</>}
     </section>
   );
 };

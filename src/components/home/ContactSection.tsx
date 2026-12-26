@@ -14,7 +14,7 @@ const INDUSTRY_ROUTES = [
   "/fashion-marketing-sri-lanka",
 ];
 
-const ContactSection = () => {
+const ContactSection = ({ homepage = false }: { homepage?: boolean }) => {
   const { pathname } = useLocation();
   const waNumber = INDUSTRY_ROUTES.includes(pathname) ? "94771976351" : "94771437707";
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", message: "" });
@@ -95,16 +95,16 @@ const ContactSection = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="bg-card/8 backdrop-blur-md rounded-xl p-5 sm:p-7 border border-primary-foreground/8 shadow-xl"
+            className={`bg-card/8 backdrop-blur-md rounded-xl p-5 sm:p-7 border border-primary-foreground/8 shadow-xl ${homepage ? "home-contact-form" : ""}`}
           >
             <h3 className="font-heading text-lg font-bold mb-5">Request more information</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-              <Input placeholder="Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={100} />
-              <Input placeholder="Email *" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={255} />
-              <Input placeholder="Phone *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={20} />
-              <Input placeholder="Company Name *" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={100} />
+              <div className={homepage ? "home-field" : "contents"}>{homepage && <label htmlFor="home-name">Name <span aria-hidden="true">*</span></label>}<Input id={homepage ? "home-name" : undefined} placeholder="Name *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={100} /></div>
+              <div className={homepage ? "home-field" : "contents"}>{homepage && <label htmlFor="home-email">Email <span aria-hidden="true">*</span></label>}<Input id={homepage ? "home-email" : undefined} placeholder="Email *" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={255} /></div>
+              <div className={homepage ? "home-field" : "contents"}>{homepage && <label htmlFor="home-phone">Phone <span aria-hidden="true">*</span></label>}<Input id={homepage ? "home-phone" : undefined} placeholder="Phone *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={20} /></div>
+              <div className={homepage ? "home-field" : "contents"}>{homepage && <label htmlFor="home-company">Company name <span aria-hidden="true">*</span></label>}<Input id={homepage ? "home-company" : undefined} placeholder="Company Name *" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 rounded-lg h-11 text-sm focus:border-accent/40" maxLength={100} /></div>
             </div>
-            <Textarea placeholder="Describe your requirement here *" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 mb-4 min-h-[100px] rounded-lg text-sm focus:border-accent/40" maxLength={1000} />
+            {homepage && <label htmlFor="home-message">Describe your requirement <span aria-hidden="true">*</span></label>}<Textarea id={homepage ? "home-message" : undefined} placeholder="Describe your requirement here *" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="bg-primary-foreground/8 border-primary-foreground/12 text-primary-foreground placeholder:text-primary-foreground/35 mb-4 min-h-[100px] rounded-lg text-sm focus:border-accent/40" maxLength={1000} />
             <Button variant="hero" size="lg" type="submit" className="w-full h-11 text-sm shadow-md shadow-accent/20">
               Send Message <Send className="ml-2 w-4 h-4" />
             </Button>

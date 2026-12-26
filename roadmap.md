@@ -7,3 +7,5 @@
 - [ ] Waiting on user: real SMS/web/SEO facts and 2–3 client projects for "Recent work"
 
 - [x] 10 new digital/social/AI/media-buying money pages with titles, metas, hub links, article links, sitemap and llms.txt
+
+- [x] Homepage polished-reference refresh: design, mobile presentation, preserved contact behaviour and verification

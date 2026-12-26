@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Globe, Share2, LinkIcon } from "lucide-react";
+import { Award, Globe, Share2, LinkIcon, Plus } from "lucide-react";
 
 const reasons = [
   {
@@ -26,7 +26,7 @@ const reasons = [
 
 const WhyUsSection = () => {
   return (
-    <section id="whyus" className="py-16 sm:py-20 bg-background relative overflow-hidden">
+    <section id="whyus" className="home-why py-16 sm:py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           className="text-center mb-10"
@@ -79,10 +79,10 @@ const WhyUsSection = () => {
               { q: "How does WhatsApp marketing help businesses?", a: "WhatsApp marketing allows real-time communication with customers, improving engagement and conversions." },
               { q: "Why choose Buzz Connect?", a: "Buzz Connect offers one of the largest marketing databases and cost-effective solutions in Sri Lanka." },
             ].map((faq) => (
-              <div key={faq.q} className="bg-card rounded-lg p-4 border border-border hover:border-accent/15 transition-all duration-300">
-                <h4 className="font-heading font-bold text-foreground mb-1 text-sm">{faq.q}</h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">{faq.a}</p>
-              </div>
+              <details key={faq.q} className="home-faq-item">
+                <summary>{faq.q}<Plus size={20} aria-hidden="true" /></summary>
+                <p>{faq.a}</p>
+              </details>
             ))}
           </div>
         </motion.div>

@@ -1,3 +1,4 @@
+import "@/components/home/homepage.css";
 import HeroSection from "@/components/home/HeroSection";
 import IntroductionSection from "@/components/home/IntroductionSection";
 import ServicesSection from "@/components/home/ServicesSection";
@@ -88,7 +89,7 @@ const Index = () => {
   ], []);
 
   return (
-    <div className="pt-14 sm:pt-16">
+    <div className="home-refresh pt-14 sm:pt-16">
       <SEOHead
         title="Email Marketing Sri Lanka, SMS Marketing, WhatsApp Marketing"
         description="Buzz Connect is the No.1 provider of email marketing Sri Lanka, SMS marketing Sri Lanka, WhatsApp marketing Sri Lanka & SEO packages Sri Lanka."
@@ -104,17 +105,17 @@ const Index = () => {
       <IntroductionSection />
       <AboutSection />
       <BrandAwarenessWidget />
+      <LogoCarousel homepage />
+      <TestimonialsSection />
+      <CompetitorComparison />
+      <WhyUsSection />
       <CTABanner
         headline="Ready to Grow Your Business?"
         subtext="Chat with us on WhatsApp and get a free consultation for your next marketing campaign."
         buttonText="Chat on WhatsApp"
         variant="navy"
       />
-      <LogoCarousel />
-      <TestimonialsSection />
-      <CompetitorComparison />
-      <WhyUsSection />
-      <ContactSection />
+      <ContactSection homepage />
     </div>
   );
 };

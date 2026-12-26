@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar } from "lucide-react";
 
@@ -94,101 +93,53 @@ const services = [
   },
 ];
 
+const visualKinds: Record<string, string> = {
+  "Email Marketing": "email", "SMS Marketing": "sms", "WhatsApp Marketing": "whatsapp",
+  "Brand Blast 360": "blast", "Multi Channel Marketing": "multi", "Social Media Marketing": "social",
+  "SEO Services": "seo", "Website Designing": "web", "Graphic Designing": "design",
+  "Lead Generation": "lead", "Web Advertising & Banners": "banner", "Programmatic Advertising": "programmatic",
+};
+
+const ServiceIllustration = ({ kind }: { kind: string }) => (
+  <div className={`home-service-art home-art-${kind}`} aria-hidden="true">
+    {kind === "email" ? <><div className="home-inbox"><Mail /><div><b>Your next campaign</b><span>Designed to connect.</span></div><span className="home-unread" /></div><div className="home-inbox home-inbox-muted"><Mail /><div><i /><i /></div></div></>
+    : kind === "sms" || kind === "whatsapp" ? <><div className="home-chat">{kind === "sms" ? <Smartphone /> : <MessageSquare />}<span>Your brand. Their inbox.</span></div><div className="home-chat home-chat-reply">Let's start a conversation <span>✓✓</span></div></>
+    : kind === "social" ? <div className="home-platforms">{["Facebook", "Instagram", "TikTok", "LinkedIn"].map((name) => <div key={name}><b>{name === "Facebook" ? "f" : name === "Instagram" ? "◎" : name === "TikTok" ? "♪" : "in"}</b><span>{name}</span></div>)}</div>
+    : kind === "web" ? <div className="home-browser"><div className="home-browser-bar"><i /><i /><i /></div><div className="home-browser-layout"><div><b>Your business,<br />beautifully online.</b><i /></div><span /><span /></div></div>
+    : kind === "seo" ? <div className="home-search-visual"><div><Search />Your business, discovered</div><i /><i /><i /><span>Search visibility · Illustration</span></div>
+    : kind === "design" ? <div className="home-design-shapes"><i /><i /><i /><i /></div>
+    : kind === "blast" || kind === "multi" ? <div className="home-channel-flow"><span>One campaign</span><ArrowRight /><div>{[Mail, Smartphone, MessageSquare, Globe, Share2].map((Icon, i) => <Icon key={i} />)}</div></div>
+    : kind === "lead" ? <div className="home-simple-art"><Target /><span>Connect with your next customer</span></div>
+    : kind === "banner" ? <div className="home-banner-art"><Globe /><b>Your brand belongs here.</b></div>
+    : <div className="home-publisher-art"><Radar /><span>FindIt.lk</span><span>Studyway.lk</span><span>YouJobs.lk</span></div>}
+  </div>
+);
+
 const ServicesSection = () => {
+  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Brand Blast 360", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
   return (
-    <section className="py-16 sm:py-20 bg-background relative">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/[0.03] rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wider uppercase mb-3">Our Services</span>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground">
-            Complete Digital Marketing Solutions
-          </h2>
-          <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-            From email marketing Sri Lanka to SMS marketing Sri Lanka and WhatsApp marketing Sri Lanka — everything you need to grow your business
-          </p>
-        </motion.div>
-
-        {/* Top 4 highlighted */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-4">
-          {services.filter(s => s.highlight).map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-            >
-              <Link
-                to={s.path}
-                className="group block p-5 rounded-xl bg-card shadow-card hover:shadow-card-hover transition-all duration-400 border border-accent/15 hover:border-accent h-full relative overflow-hidden hover:-translate-y-1"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-                <div className="absolute top-0 right-0 bg-accent text-primary text-[9px] font-bold uppercase px-2.5 py-0.5 rounded-bl-lg tracking-wider">
-                  Popular
-                </div>
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-lg gradient-accent flex items-center justify-center mb-4 group-hover:shadow-glow group-hover:scale-105 transition-all duration-300">
-                    <s.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <h3 className="font-heading font-bold text-foreground mb-2 text-lg">{s.title}</h3>
-                  <ul className="space-y-1.5 mb-3">
-                    {s.bullets.map((b) => (
-                      <li key={b} className="text-sm text-muted-foreground leading-relaxed flex items-start gap-1.5">
-                        <span className="text-accent mt-1 text-[8px]">●</span> {b}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-xs text-muted-foreground/60 italic">{s.description}</p>
-                  <span className="inline-flex items-center mt-3 text-sm font-bold text-accent group-hover:gap-1.5 transition-all">
-                    Learn More <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+    <section id="services" className="home-services">
+      <div className="container mx-auto px-4">
+        <div className="home-section-heading">
+          <span className="home-eyebrow">Our Services</span>
+          <h2>Complete Digital Marketing Solutions</h2>
+          <p>From email marketing Sri Lanka to SMS marketing Sri Lanka and WhatsApp marketing Sri Lanka — everything you need to grow your business</p>
         </div>
-
-        {/* Remaining services */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.filter(s => !s.highlight).map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-            >
-              <Link
-                to={s.path}
-                className="group block p-4 rounded-xl bg-card shadow-card hover:shadow-card-hover transition-all duration-400 border border-border hover:border-accent/25 h-full hover:-translate-y-0.5"
-              >
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg gradient-accent flex items-center justify-center flex-shrink-0 group-hover:shadow-glow transition-shadow duration-300">
-                    <s.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-heading font-semibold text-foreground mb-1.5 text-base">{s.title}</h3>
-                    <ul className="space-y-1 mb-2">
-                      {s.bullets.map((b) => (
-                        <li key={b} className="text-sm text-muted-foreground leading-relaxed">• {b}</li>
-                      ))}
-                    </ul>
-                    <p className="text-xs text-muted-foreground/60 italic">{s.description}</p>
-                    <span className="inline-flex items-center mt-2 text-sm font-semibold text-accent group-hover:gap-1.5 transition-all">
-                      Learn More <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+        <div className="home-service-grid">
+          {order.map((title) => {
+            const s = services.find((item) => item.title === title)!;
+            const kind = visualKinds[title];
+            return <article key={s.title} className={`home-service-card home-service-${kind}`}>
+              {s.highlight && <span className="home-popular">Popular</span>}
+              <ServiceIllustration kind={kind} />
+              <div className="home-service-copy">
+                <h3><Link to={s.path}>{s.title}</Link></h3>
+                <p>{s.description}</p>
+                <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                <Link to={s.path} className="home-service-link">Explore {s.title} <ArrowRight size={18} /></Link>
+              </div>
+            </article>;
+          })}
         </div>
       </div>
     </section>
