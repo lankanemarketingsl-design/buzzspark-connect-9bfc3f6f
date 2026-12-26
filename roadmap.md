@@ -9,3 +9,5 @@
 - [x] 10 new digital/social/AI/media-buying money pages with titles, metas, hub links, article links, sitemap and llms.txt
 
 - [x] Homepage polished-reference refresh: design, mobile presentation, preserved contact behaviour and verification
+
+- [x] Restore homepage trusted-brand carousel to its previous appearance; add and verify the reference’s full FAQ.

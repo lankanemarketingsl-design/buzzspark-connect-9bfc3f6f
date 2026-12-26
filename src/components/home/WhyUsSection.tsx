@@ -24,7 +24,7 @@ const reasons = [
   },
 ];
 
-const WhyUsSection = () => {
+const WhyUsSection = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
   return (
     <section id="whyus" className="home-why py-16 sm:py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
@@ -73,12 +73,7 @@ const WhyUsSection = () => {
             </h3>
           </div>
           <div className="space-y-3">
-            {[
-              { q: "What is email marketing in Sri Lanka?", a: "Email marketing is a strategy used by businesses to send targeted messages directly to customer inboxes." },
-              { q: "Is SMS marketing effective in Sri Lanka?", a: "Yes, SMS marketing has one of the highest open rates and is highly effective for promotions and alerts." },
-              { q: "How does WhatsApp marketing help businesses?", a: "WhatsApp marketing allows real-time communication with customers, improving engagement and conversions." },
-              { q: "Why choose Buzz Connect?", a: "Buzz Connect offers one of the largest marketing databases and cost-effective solutions in Sri Lanka." },
-            ].map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.q} className="home-faq-item">
                 <summary>{faq.q}<Plus size={20} aria-hidden="true" /></summary>
                 <p>{faq.a}</p>
