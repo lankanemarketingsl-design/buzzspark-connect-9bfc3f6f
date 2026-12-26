@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar } from "lucide-react";
+import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar, Linkedin } from "lucide-react";
 
 const services = [
   {
@@ -108,7 +108,8 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
     : kind === "web" ? <div className="home-browser"><div className="home-browser-bar"><i /><i /><i /></div><div className="home-browser-layout"><div><b>Your business,<br />beautifully online.</b><i /></div><span /><span /></div></div>
     : kind === "seo" ? <div className="home-search-visual"><div><Search />Your business, discovered</div><i /><i /><i /><span>Search visibility · Illustration</span></div>
     : kind === "design" ? <div className="home-design-shapes"><i /><i /><i /><i /></div>
-    : kind === "blast" || kind === "multi" ? <div className="home-channel-flow"><span>One campaign</span><ArrowRight /><div>{[Mail, Smartphone, MessageSquare, Globe, Share2].map((Icon, i) => <Icon key={i} />)}</div></div>
+    : kind === "blast" ? <div className="home-blast-network"><div className="home-blast-center"><Zap /><b>Brand Blast <strong>360</strong></b><span>One campaign. Five channels.</span></div><div className="home-blast-channels">{[{ Icon: Mail, label: "Email" }, { Icon: Share2, label: "Facebook" }, { Icon: Linkedin, label: "LinkedIn" }, { Icon: Globe, label: "Findit.lk" }, { Icon: Radar, label: "Remarketing" }].map(({ Icon, label }) => <div key={label}><Icon /><span>{label}</span></div>)}</div></div>
+    : kind === "multi" ? <div className="home-channel-flow"><span>One campaign</span><ArrowRight /><div>{[Mail, Smartphone, MessageSquare, Globe, Share2].map((Icon, i) => <Icon key={i} />)}</div></div>
     : kind === "lead" ? <div className="home-simple-art"><Target /><span>Connect with your next customer</span></div>
     : kind === "banner" ? <div className="home-banner-art"><Globe /><b>Your brand belongs here.</b></div>
     : <div className="home-publisher-art"><Radar /><span>FindIt.lk</span><span>Studyway.lk</span><span>YouJobs.lk</span></div>}
@@ -116,7 +117,7 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
 );
 
 const ServicesSection = () => {
-  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Brand Blast 360", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
+  const order = ["Brand Blast 360", "Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
   return (
     <section id="services" className="home-services">
       <div className="container mx-auto px-4">
@@ -130,9 +131,10 @@ const ServicesSection = () => {
             const s = services.find((item) => item.title === title)!;
             const kind = visualKinds[title];
             return <article key={s.title} className={`home-service-card home-service-${kind}`}>
-              {s.highlight && <span className="home-popular">Popular</span>}
+              {s.highlight && <span className="home-popular">{kind === "blast" ? "Featured campaign" : "Popular"}</span>}
               <ServiceIllustration kind={kind} />
               <div className="home-service-copy">
+                {kind === "blast" && <span className="home-blast-eyebrow">Your brand. Every channel.</span>}
                 <h3><Link to={s.path}>{s.title}</Link></h3>
                 <p>{s.description}</p>
                 <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>

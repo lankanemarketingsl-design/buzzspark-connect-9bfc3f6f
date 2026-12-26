@@ -11,3 +11,5 @@
 - [x] Homepage polished-reference refresh: design, mobile presentation, preserved contact behaviour and verification
 
 - [x] Restore homepage trusted-brand carousel to its previous appearance; add and verify the reference’s full FAQ.
+
+- [x] Feature Brand Blast 360 and group homepage Q&A by topic; verify desktop/mobile and preserve trusted-brand carousel.
