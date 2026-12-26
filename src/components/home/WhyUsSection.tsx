@@ -24,7 +24,7 @@ const reasons = [
   },
 ];
 
-const WhyUsSection = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
+const WhyUsSection = ({ faqs = [] }: { faqs?: { q: string; a: string }[] }) => {
   return (
     <section id="whyus" className="home-why py-16 sm:py-20 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
