@@ -26,7 +26,7 @@ const HeroSection = () => (
       <div className="home-hero-layout">
         <div className="home-hero-copy">
           <span className="home-hero-badge"><span />No.1 Short-Term Marketing Company in Sri Lanka</span>
-          <h1><span>#1 Email Marketing, SMS Marketing, WhatsApp Marketing &amp; <span className="home-hero-social-highlight">Social Media Marketing</span> Company in Sri Lanka —</span>{" "}<strong>reach 1,000,000+ real people in 24 hours, on every channel</strong>.</h1>
+          <h1><span>#1 Email Marketing, SMS Marketing, WhatsApp Marketing &amp; Social Media Marketing Company in Sri Lanka —</span>{" "}<strong>reach 1,000,000+ real people in 24 hours, on every channel</strong>.</h1>
           <p>Buzz Connect is a leading multi-channel marketing platform in Sri Lanka, offering Email Marketing, SMS Marketing, and WhatsApp Marketing solutions combined with Findit.lk to help businesses expand reach, improve customer engagement, and drive targeted marketing results.</p>
           <div className="home-hero-channels">{channels.map((ch) => <Link key={ch.label} to={ch.path}><ch.icon size={15} />{ch.label}</Link>)}</div>
           <div className="home-hero-actions">
