@@ -30,7 +30,7 @@ describe("SEO plan links and sections", () => {
   it("shows the published SEO package prices on the SEO cost page", () => {
     expect(growthSections["/seo-cost-sri-lanka"].table?.head).toEqual([
       "What you get",
-      "Starter: LKR 30,000",
+      "Starter: LKR 30,000 monthly",
       "Growth: LKR 60,000 monthly",
       "Premium: LKR 100,000 monthly",
     ]);

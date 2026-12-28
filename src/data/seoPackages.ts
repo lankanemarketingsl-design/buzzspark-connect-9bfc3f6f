@@ -3,7 +3,7 @@ export const seoPackages = [
   {
     name: "Starter",
     price: "LKR 30,000/-",
-    period: "",
+    period: "monthly",
     features: ["Keyword Research", "Website audit"],
   },
   {
