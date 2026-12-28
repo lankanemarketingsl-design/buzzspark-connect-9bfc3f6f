@@ -18,6 +18,7 @@ const channels = [
   { icon: Search, label: "SEO", path: "/seo-sri-lanka" },
   { icon: Monitor, label: "Web Design", path: "/website-design-sri-lanka" },
   { icon: PenTool, label: "Graphic Design", path: "/graphic-designing-in-sri-lanka" },
+  { icon: Search, label: "Google Ads", path: "/google-ads-sri-lanka" },
 ];
 
 const HeroSection = () => (
