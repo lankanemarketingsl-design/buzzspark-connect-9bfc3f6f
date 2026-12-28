@@ -8,28 +8,8 @@ import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
 import FinditlkAdvantage from "@/components/FinditlkAdvantage";
 import DigitalMarketingCTA from "@/components/DigitalMarketingCTA";
-
-const packages = [
-  {
-    name: "Starter",
-    price: "LKR 30,000/-",
-    period: "",
-    features: ["Keyword Research", "Website audit"],
-  },
-  {
-    name: "Growth",
-    price: "LKR 60,000/-",
-    period: "monthly",
-    features: ["Keyword Research", "Website audit", "3 Keywords", "1 URL Optimization", "Title & Meta Information optimization", "CTA based Development", "Monthly Monitoring", "Reputed & Relevant Backlinks", "Recommendations"],
-  },
-  {
-    name: "Premium",
-    price: "LKR 100,000/-",
-    period: "monthly",
-    features: ["Keyword Research", "Website audit", "5 Keywords", "3 URL Optimizations", "Title & Meta Information optimization", "CTA based Development", "Monthly Monitoring", "Reputed & Relevant Backlinks", "Recommendations", "Priority Support"],
-    popular: true,
-  },
-];
+import { seoPackages as packages } from "@/data/seoPackages";
+import { GrowthSection } from "@/components/GrowthSection";
 
 const faqs = [
   { q: "What is the best SEO company in Sri Lanka?", a: "The best SEO company in Sri Lanka is one that delivers real, measurable results — higher Google rankings, increased organic traffic, and genuine customer inquiries. Buzz Connect is widely recognized as the best SEO company Sri Lanka businesses trust, with 1,500+ clients served and a data-driven approach that focuses on business growth, not just vanity metrics." },
@@ -174,6 +154,8 @@ const SeoServices = () => {
           </div>
         </div>
       </motion.div>
+
+      <GrowthSection route="/seo-sri-lanka" className="mb-16 max-w-4xl mx-auto" />
 
       {/* SEO Services Intro */}
       <motion.div

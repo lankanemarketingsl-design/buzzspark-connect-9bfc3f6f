@@ -25,7 +25,7 @@ const GoogleAdsCostGuide = () => {
       subtitle="How much do Google Ads cost in Sri Lanka? A practical cost guide for businesses planning their advertising budget."
     >
       <SEOHead
-        title="Google Ads Sri Lanka Cost Guide 2025 | BuzzConnect"
+        title="Google Ads Sri Lanka Cost Guide 2027 | BuzzConnect"
         description="How much do Google Ads cost in Sri Lanka? Complete cost guide covering CPC rates, budgets, and tips to maximize ROI. Compare with alternative advertising options."
         canonical="/google-ads-sri-lanka-cost-guide"
         keywords="google ads sri lanka cost, google advertising sri lanka, PPC cost sri lanka, google ads budget"

@@ -22,3 +22,6 @@
 - SEO/AEO cluster pages (AI SEO, AEO, GEO, audit, local, technical, etc.) are entries in moneyServicePages.ts with hub /seo-sri-lanka; never merge, redirect or rename existing SEO URLs because they already earn impressions.
 - Keep SEO topic groups and contextual destinations in seoInternalLinks.ts, consumed by hub, service, article and static HTML views; keep service fallbacks inside React's root so shared links remain crawlable without duplicate rendered H1s.
 - Digital marketing, social production and media-buying money pages use moneyServicePages hubs /digital-marketing-company-in-sri-lanka, /social-media-marketing-sri-lanka or /advertising-sri-lanka (not the SEO hub), so the strict SEO topic-group tests stay valid.
+- After static route generation, vite.config.ts renders each public page through src/prerender and puts its text and links inside React's root, so non-JavaScript search and AI readers see the real page; a failed render keeps the short fallback.
+- Added SEO sections live in src/data/growthSections.ts and cross-page links in src/data/priorityLinks.ts, rendered by one shared slot, so ranking page bodies and titles stay untouched.
+

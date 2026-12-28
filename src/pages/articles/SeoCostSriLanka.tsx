@@ -5,6 +5,7 @@ import { ArrowLeft, DollarSign, TrendingUp, Shield } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import RelatedArticles from "@/components/RelatedArticles";
 import MoneyArticleLink from "@/components/MoneyArticleLink";
+import { GrowthSection } from "@/components/GrowthSection";
 
 const SeoCostSriLanka = () => {
   return (
@@ -49,6 +50,8 @@ const SeoCostSriLanka = () => {
               SEO pricing in Sri Lanka varies depending on the scope, competition, and goals of your business. This guide explains what you should expect when investing in <Link to="/seo-sri-lanka" className="text-accent hover:underline font-semibold">SEO Sri Lanka</Link> services. Choosing the <Link to="/seo-sri-lanka" className="text-accent hover:underline font-semibold">best SEO company Sri Lanka</Link> ensures you get the best value for your investment.
             </p>
           </div>
+
+          <GrowthSection route="/seo-cost-sri-lanka" />
 
           {/* Factors */}
           <div className="p-6 rounded-2xl bg-primary/5 border border-primary/20">

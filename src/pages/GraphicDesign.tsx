@@ -6,6 +6,7 @@ import { HelpCircle, CheckCircle, Zap, Award } from "lucide-react";
 import { graphicDesignServices } from "@/data/graphicDesignServices";
 import { Link } from "react-router-dom";
 import DigitalMarketingCTA from "@/components/DigitalMarketingCTA";
+import { designPackages } from "@/data/designPackages";
 
 const moreCategories = [
   {
@@ -182,62 +183,7 @@ const GraphicDesign = () => {
         <h2 className="font-heading text-2xl font-bold text-foreground mb-2">Graphic Design Packages Sri Lanka</h2>
         <p className="text-muted-foreground mb-8">Choose the right design package for your business needs</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              name: "Starter",
-              price: "LKR 15,000",
-              tag: "Best for Small Businesses",
-              color: "from-blue-500/10 to-blue-600/5",
-              border: "border-blue-500/20",
-              items: [
-                "1 Logo Design (3 concepts)",
-                "Business Card Design (single side)",
-                "1 Social Media Post Design",
-                "1 E-Flyer Design",
-                "2 Revisions per design",
-                "High-resolution files (JPG, PNG)",
-              ],
-            },
-            {
-              name: "Professional",
-              price: "LKR 35,000",
-              tag: "Most Popular",
-              popular: true,
-              color: "from-accent/15 to-accent/5",
-              border: "border-accent/30",
-              items: [
-                "1 Logo Design (5 concepts)",
-                "Business Card Design (double side)",
-                "Letterhead Design",
-                "3 Social Media Post Designs",
-                "2 E-Flyer Designs",
-                "1 Brochure Design (bi-fold)",
-                "Company Profile (up to 8 pages)",
-                "3 Revisions per design",
-                "Source files (AI, PSD, PDF)",
-              ],
-            },
-            {
-              name: "Enterprise",
-              price: "LKR 75,000",
-              tag: "Complete Brand Package",
-              color: "from-purple-500/10 to-purple-600/5",
-              border: "border-purple-500/20",
-              items: [
-                "Full Brand Identity Pack",
-                "Logo + Brand Guidelines",
-                "Business Card + Letterhead + Envelope",
-                "5 Social Media Post Designs",
-                "3 E-Flyer Designs",
-                "Brochure Design (tri-fold)",
-                "Company Profile (up to 16 pages)",
-                "1 Short Animated Video (30s)",
-                "Menu Card / Product Catalog",
-                "3 Revisions per design",
-                "All source files included",
-              ],
-            },
-          ].map((pkg) => (
+          {designPackages.map((pkg) => (
             <div
               key={pkg.name}
               className={`relative p-6 rounded-2xl bg-gradient-to-b ${pkg.color} border ${pkg.border} shadow-card flex flex-col`}

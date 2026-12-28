@@ -10,6 +10,7 @@ import { additionalBB360Pages, BB360_SITE_URL, industryRouteById } from "./src/d
 import { getIndustryCampaigns } from "./src/data/bb360IndustryCampaigns";
 import { privacyPolicyStaticHtml } from "./src/data/privacyPolicy";
 import { seoLinksStaticHtml, isSeoService } from "./src/data/seoInternalLinks";
+import { toCrawlableHtml } from "./src/prerender/crawlableHtml";
 
 interface RouteSeoEntry {
   route: string;
@@ -542,11 +543,63 @@ const buildBb360ServiceHtml = (template: string, entry: Bb360ServiceSeoEntry) =>
   return html.replace("</head>", `  ${jsonLd}\n  </head>`).replace('<div id="root"></div>', '<div id="root">').replace(/(<div id="seo-content"[\s\S]*?<\/div>)/, '$1</div>');
 };
 
+const HIDDEN_STYLE = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0";
+const sameText = (value: string) => value.replace(/&#x27;|&#39;|'/g, "'").replace(/&quot;|"/g, '"').toLowerCase();
+
+// Second pass: replace each page's short fallback with the text and links of the
+// real rendered page, inside #root so React replaces it on load (one H1).
+// A page that cannot be rendered keeps its short fallback; the build still succeeds.
+const addRenderedPageContent = async (projectRoot: string, pages: { route: string; file: string }[]) => {
+  const { createServer } = await import("vite");
+  const server = await createServer({
+    configFile: false,
+    root: projectRoot,
+    mode: "production",
+    logLevel: "silent",
+    appType: "custom",
+    server: { middlewareMode: true, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true, include: [] },
+    resolve: { alias: { "@": path.resolve(projectRoot, "src") } },
+    // Production JSX: the React plugin would emit development calls that a production build lacks.
+    esbuild: { jsx: "automatic", jsxDev: false },
+  });
+  const failed: string[] = [];
+  try {
+    const { render } = (await server.ssrLoadModule("/src/prerender/entry.tsx")) as { render: (url: string) => string };
+    for (const { route, file } of pages) {
+      try {
+        const html = fs.readFileSync(file, "utf8");
+        const fallback = html.match(/<div id="seo-content"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+        let content = toCrawlableHtml(render(route));
+        if (content.length < 200) {
+          failed.push(route);
+          continue;
+        }
+        if (!content.includes("<h1>")) content = (fallback.match(/<h1>[\s\S]*?<\/h1>/)?.[0] ?? "") + content;
+        // Closed accordions are not rendered, so keep any question the page render missed.
+        const seen = sameText(content);
+        const missing = Array.from(fallback.matchAll(/<h3>([^<]*)<\/h3><p>([^<]*)<\/p>/g))
+          .filter(([, question]) => !seen.includes(sameText(question)))
+          .map(([pair]) => pair);
+        if (missing.length) content += `<h2>More questions</h2>${missing.join("")}`;
+        const block = `<div id="root"><div id="seo-content" aria-hidden="true" style="${HIDDEN_STYLE}">${content}</div></div>`;
+        fs.writeFileSync(file, html.replace(/<div id="root">[\s\S]*<\/body>/, () => `${block}\n  </body>`), "utf8");
+      } catch (error) {
+        failed.push(route);
+        console.warn(`[static-route-seo] Could not render ${route}: ${(error as Error).message}`);
+      }
+    }
+  } finally {
+    await server.close();
+  }
+  console.log(`[static-route-seo] Added page text and links to ${pages.length - failed.length}/${pages.length} pages.${failed.length ? ` Kept short fallback: ${failed.join(", ")}` : ""}`);
+};
+
 const staticRouteSeoPlugin = (): Plugin => ({
   name: "static-route-seo-plugin",
   apply: "build",
   enforce: "post",
-  closeBundle() {
+  async closeBundle() {
     const projectRoot = __dirname;
     const distDir = path.join(projectRoot, "dist");
     const distIndex = path.join(distDir, "index.html");
@@ -611,6 +664,19 @@ const staticRouteSeoPlugin = (): Plugin => ({
     console.log(
       `[static-route-seo] Generated static SEO HTML for ${routeSeo.length} routes, ${jobEntries.length} job pages and ${bb360Entries.length} Brand Blast 360 industry pages.`,
     );
+
+    const pages = [
+      ...routeSeo
+        .filter((entry) => !entry.route.includes(":") && !entry.route.startsWith("/admin") && entry.route !== "/privacy-policy")
+        .map((entry) => ({ route: entry.route, file: path.join(distDir, entry.route === "/" ? "index.html" : `${entry.route.slice(1)}.html`) })),
+      ...jobEntries.map((job) => ({ route: `/careers/${job.slug}`, file: path.join(careersDir, `${job.slug}.html`) })),
+      ...bb360Entries.map((entry) => ({ route: `/brand-blast-360/${entry.slug}`, file: path.join(bb360Dir, `${entry.slug}.html`) })),
+    ].filter((page) => fs.existsSync(page.file));
+    try {
+      await addRenderedPageContent(projectRoot, pages);
+    } catch (error) {
+      console.warn(`[static-route-seo] Page text step skipped: ${(error as Error).message}`);
+    }
   },
 });
 

@@ -14,3 +14,8 @@
 
 - [x] Feature Brand Blast 360 and group homepage Q&A by topic; verify desktop/mobile and preserve trusted-brand carousel.
 - [x] Add and verify a social campaign card with Findit.lk and coordinated supporting channels; retain Brand Blast 360 as the main product.
+
+- [x] SEO plan of 28 Dec: added sections on main pages, internal links, full page text in built HTML
+- [ ] After release (live site): confirm buzzconnect.lk shows the new text; user requests indexing
+- [x] Rating source confirmed: own client feedback; kept unchanged, Google star limit explained
+
