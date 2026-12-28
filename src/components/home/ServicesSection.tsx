@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { industryRouteById } from "@/data/bb360IndustryRegistry";
 import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar, Linkedin, MousePointer2, UserRound, Check, Image } from "lucide-react";
 
 const services = [
@@ -133,7 +134,7 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
 );
 
 const ServicesSection = () => {
-  const order = ["Brand Blast 360", "Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
+  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
   return (
     <section id="services" className="home-services">
       <div className="container mx-auto px-4">
@@ -143,15 +144,29 @@ const ServicesSection = () => {
           <p>From email marketing Sri Lanka to SMS marketing Sri Lanka and WhatsApp marketing Sri Lanka — everything you need to grow your business</p>
         </div>
         <div className="home-service-grid">
+          <article className="home-blast-product" aria-labelledby="home-blast-title">
+            <div className="home-blast-product-copy">
+              <span className="home-blast-product-label"><Zap size={15} /> Our flagship awareness campaign</span>
+              <h3 id="home-blast-title"><Link to="/brand-blast-360">Brand Blast <strong>360</strong></Link></h3>
+              <p className="home-blast-product-promise">Your next offer.<br /><strong>A bigger spotlight.</strong></p>
+              <p className="home-blast-product-intro">A quick brand-awareness boost for your business. Promote a launch, seasonal offer or event across five coordinated channels—not just one social post.</p>
+              <div className="home-blast-product-actions"><Link to="/brand-blast-360" className="home-blast-product-cta">Explore Brand Blast 360 <ArrowRight size={19} /></Link><span>Starting from <b>LKR 15,000</b></span></div>
+              <small className="home-blast-product-note">Launch follows approved artwork and payment. Results vary by offer and audience.</small>
+            </div>
+            <div className="home-blast-product-visual">
+              <div className="home-blast-spotlight" aria-hidden="true"><span>ONE OFFER. FIVE CHANNELS.</span><div><Zap /><b>360<span>BRAND AWARENESS BOOST</span></b></div><p>Get seen beyond your followers.</p></div>
+              <div className="home-blast-product-channels">{[{ Icon: Mail, label: "Email" }, { Icon: Share2, label: "Facebook" }, { Icon: Linkedin, label: "LinkedIn" }, { Icon: Globe, label: "Findit.lk" }, { Icon: Radar, label: "Remarketing" }].map(({ Icon, label }) => <span key={label}><Icon size={17} />{label}</span>)}</div>
+            </div>
+            <div className="home-blast-industry-row"><div><b>Find the campaign for your industry</b><span>One product. An offer tailored to your business.</span></div><div>{[{ id: "hotel", label: "Hotels" }, { id: "retail", label: "Retail" }, { id: "real", label: "Real estate" }, { id: "edu", label: "Education" }, { id: "food", label: "Restaurants" }, { id: "biz", label: "B2B services" }].map(({ id, label }) => <Link key={id} to={industryRouteById[id]}>{label}<ArrowRight size={12} /></Link>)}<Link to="/brand-blast-360">All industries <ArrowRight size={12} /></Link></div></div>
+          </article>
           {order.map((title) => {
             const s = services.find((item) => item.title === title)!;
             const kind = visualKinds[title];
             return <article key={s.title} className={`home-service-card home-service-${kind}`}>
               {s.highlight && <span className="home-popular">{kind === "blast" ? "Featured campaign" : "Popular"}</span>}
+              <header className="home-service-title"><span className="home-service-title-icon"><s.icon size={21} /></span><h3><Link to={s.path}>{s.title}</Link></h3></header>
               <ServiceIllustration kind={kind} />
               <div className="home-service-copy">
-                {kind === "blast" && <span className="home-blast-eyebrow">Your brand. Every channel.</span>}
-                <h3><Link to={s.path}>{s.title}</Link></h3>
                 <div className="home-service-purpose"><s.icon size={16} /><span>{serviceUses[kind]}</span></div>
                 <p>{s.description}</p>
                 <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
