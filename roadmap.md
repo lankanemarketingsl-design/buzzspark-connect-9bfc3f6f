@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add the approved AEO homepage service card; preserve opening text, logos and existing pages.
+- [x] Verify AEO card navigation, desktop/mobile layouts and search-readable homepage HTML.
+
 - [x] Rearrange and refine the homepage from the new agency reference; preserve customer-logo appearance.
 - [x] Check section order, service links, FAQs and desktop/mobile presentation.
 
