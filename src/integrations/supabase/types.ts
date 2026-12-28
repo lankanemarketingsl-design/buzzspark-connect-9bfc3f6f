@@ -37,6 +37,7 @@ export type Database = {
           utm_term: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           business?: string | null
           created_at?: string
@@ -100,6 +101,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string
           channels: string[]
@@ -156,6 +158,7 @@ export type Database = {
           sender_name: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           channels?: string[]
@@ -207,6 +210,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -230,6 +234,7 @@ export type Database = {
           phone: string | null
           processed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           channels?: string[] | null
           email?: string | null
@@ -246,7 +251,7 @@ export type Database = {
       }
     }
     Functions: {
-      claim_admin_role: { Args: never; Returns: undefined }
+      claim_admin_role: { Args: Record<PropertyKey, never>; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
