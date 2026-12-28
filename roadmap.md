@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Improve the social media marketing page’s direct answers, pricing clarity, reporting and supporting links.
+- [x] Keep social media Service and existing FAQ information consistent in browser and static HTML; verify desktop/mobile and relevant tests.
+- [ ] Awaiting user: publishable social media campaign evidence for a real case study.
+
 - [x] Add the approved AEO homepage service card; preserve opening text, logos and existing pages.
 - [x] Verify AEO card navigation, desktop/mobile layouts and search-readable homepage HTML.
 

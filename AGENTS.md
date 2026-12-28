@@ -24,4 +24,5 @@
 - Digital marketing, social production and media-buying money pages use moneyServicePages hubs /digital-marketing-company-in-sri-lanka, /social-media-marketing-sri-lanka or /advertising-sri-lanka (not the SEO hub), so the strict SEO topic-group tests stay valid.
 - After static route generation, vite.config.ts renders each public page through src/prerender and puts its text and links inside React's root, so non-JavaScript search and AI readers see the real page; a failed render keeps the short fallback.
 - Added SEO sections live in src/data/growthSections.ts and cross-page links in src/data/priorityLinks.ts, rendered by one shared slot, so ranking page bodies and titles stay untouched.
+- Share social marketing FAQs and service offers between the page and static builder via socialMarketingPage.ts; derive prices from socialPackages.ts to distinguish monthly fees from campaign bundles.
 

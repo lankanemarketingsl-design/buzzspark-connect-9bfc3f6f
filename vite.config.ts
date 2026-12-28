@@ -11,6 +11,7 @@ import { getIndustryCampaigns } from "./src/data/bb360IndustryCampaigns";
 import { privacyPolicyStaticHtml } from "./src/data/privacyPolicy";
 import { seoLinksStaticHtml, isSeoService } from "./src/data/seoInternalLinks";
 import { toCrawlableHtml } from "./src/prerender/crawlableHtml";
+import { SOCIAL_MARKETING_PATH, socialMarketingSchemas } from "./src/data/socialMarketingPage";
 
 interface RouteSeoEntry {
   route: string;
@@ -627,6 +628,9 @@ const staticRouteSeoPlugin = (): Plugin => ({
         const flatPath = path.join(distDir, `${slug}.html`);
         fs.mkdirSync(path.dirname(flatPath), { recursive: true });
         let routeHtml = applyRouteSeo(template, entry);
+        if (entry.route === SOCIAL_MARKETING_PATH) {
+          routeHtml = routeHtml.replace("</head>", `<script type="application/ld+json" data-seo-head="true">${JSON.stringify(socialMarketingSchemas).replace(/</g, "\\u003c")}</script></head>`);
+        }
         if (entry.route === "/privacy-policy") {
           // Complete policy replaces the generic fallback inside React's root.
           routeHtml = routeHtml.replace(/<div id="seo-content"[\s\S]*?<\/div>/, "");

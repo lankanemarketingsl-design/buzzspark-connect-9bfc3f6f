@@ -73,7 +73,7 @@ const targets: { to: string; anchor: string; before: string; from: string[] }[] 
     to: "/social-media-marketing-sri-lanka",
     anchor: "social media marketing Sri Lanka",
     before: "See the full service on our main page for",
-    from: ["/social-media-agency-sri-lanka"],
+    from: ["/social-media-agency-sri-lanka", "/social-media-management-sri-lanka", "/social-media-advertising-sri-lanka", "/social-media-campaigns-sri-lanka", "/social-media-marketing-companies-sri-lanka"],
   },
   {
     to: "/social-media-packages-sri-lanka",

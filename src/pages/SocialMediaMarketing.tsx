@@ -1,5 +1,7 @@
 import MoneyHubLinks from "@/components/MoneyHubLinks";
-import { useMemo } from "react";
+import { GrowthSection } from "@/components/GrowthSection";
+import { socialCampaignPackages, socialManagementPlans } from "@/data/socialPackages";
+import { socialMarketingFaqs as faqs, socialMarketingSchemas } from "@/data/socialMarketingPage";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -80,22 +82,6 @@ const examples = [
   { industry: "Real estate", objective: "Generate property enquiries", campaign: "Listing launch", platform: "Facebook + Instagram", creative: "Property video + carousel", cta: "Request details", measure: "Qualified property enquiries" },
 ];
 
-const faqs = [
-  { q: "What is social media marketing in Sri Lanka?", a: "Social media marketing is the coordinated use of strategy, content, community activity and paid advertising to reach Sri Lankan audiences and support a defined business objective. It can build awareness, traffic, enquiries, leads, bookings, applications or sales depending on the campaign." },
-  { q: "How much does social media marketing cost in Sri Lanka?", a: "BuzzConnect social media campaign and service packages start from LKR 50,000. The final agency fee depends on platforms, creative requirements, duration, management scope and campaign complexity; advertising media spend is quoted separately." },
-  { q: "How much does a social media marketing agency charge?", a: "Agency charges vary with the work involved rather than one universal rate. Ask for a written scope showing strategy, content, ad management, reporting and any exclusions, then compare the agency fee separately from the amount paid to the advertising platform." },
-  { q: "What is included in social media marketing?", a: "A scope may include strategy, content planning, creative production, page management, paid campaign setup, targeting, optimisation, lead-generation flows and reporting. Exact deliverables depend on the selected package and are confirmed before work starts." },
-  { q: "What is the difference between social media marketing and social media advertising?", a: "Social media marketing is the wider system, including strategy, content, organic presence, community activity, advertising and measurement. Social media advertising is the paid part used to target and scale campaign delivery." },
-  { q: "Which social media platform is best for a business in Sri Lanka?", a: "There is no single best platform for every business. Facebook may suit broad local reach, Instagram visual discovery, TikTok short-form discovery and LinkedIn professional audiences; the right choice depends on your customer, objective, offer, creative and budget." },
-  { q: "How much should I spend on Facebook advertising?", a: "The appropriate media budget depends on audience size, geography, objective, competition, campaign length and required lead volume. BuzzConnect recommends separating the media budget from the agency fee and setting it only after the campaign objective and audience are clear." },
-  { q: "Can social media marketing generate leads?", a: "Yes. Social campaigns can generate leads when the audience, offer, creative, call to action, capture method and follow-up process work together. Lead quality and response speed matter as much as the number of forms or messages received." },
-  { q: "How long does social media marketing take to produce results?", a: "Paid campaigns can begin producing delivery and response data soon after launch, while brand building and organic audience development usually require sustained work. The practical timeline depends on the objective, budget, offer, audience and quality of the conversion path." },
-  { q: "Can BuzzConnect manage Facebook and Instagram advertising?", a: "Yes. BuzzConnect can plan, set up, manage and report on Facebook and Instagram campaigns within the agreed scope, including audience targeting, creative coordination, lead generation and optimisation." },
-  { q: "Does the LKR 50,000 starting price include advertising spend?", a: "No. LKR 50,000 is the starting point for BuzzConnect's campaign or service fee. Advertising media spend paid to platforms is separate unless a written package explicitly states otherwise." },
-  { q: "What industries does BuzzConnect work with?", a: "BuzzConnect develops campaigns for sectors including hospitality, food, real estate, education, finance, healthcare, retail, fashion, automotive, events, construction, professional services, recruitment, fitness and technology. The strategy changes by audience and objective." },
-  { q: "How do I start a social media marketing campaign?", a: "Start by sharing your business, offer, target customer, objective, preferred geography and available budget. BuzzConnect can then recommend a suitable platform mix, campaign structure, deliverables and measurement plan." },
-];
-
 const Section = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <motion.section initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} className={`mb-16 sm:mb-24 ${className}`}>{children}</motion.section>
 );
@@ -109,28 +95,37 @@ const Heading = ({ eyebrow, title, intro }: { eyebrow?: string; title: string; i
 );
 
 const SocialMediaMarketing = () => {
-  const jsonLd = useMemo(() => [
-    { "@context": "https://schema.org", "@type": "Service", name: "Social Media Marketing Sri Lanka", serviceType: "Social media marketing services", url: "https://buzzconnect.lk/social-media-marketing-sri-lanka", provider: { "@type": "Organization", name: "Buzz Connect", url: "https://buzzconnect.lk" }, areaServed: { "@type": "Country", name: "Sri Lanka" }, description: "Social media strategy, content, paid advertising, lead generation, campaign management and reporting for Sri Lankan businesses.", offers: { "@type": "Offer", priceCurrency: "LKR", price: "50000", description: "BuzzConnect agency service packages start from LKR 50,000. Advertising media spend is separate." } },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) },
-  ], []);
-
   return (
     <ServicePageLayout
       badge="Social Media Marketing Sri Lanka"
       title="Social Media Marketing Sri Lanka That Turns Attention Into Customers"
-      subtitle="Build your brand, reach the right Sri Lankan audience and generate measurable enquiries through strategic Facebook, Instagram, TikTok and LinkedIn campaigns. Starting from LKR 50,000."
+      subtitle="Build your brand, reach the right Sri Lankan audience and generate measurable enquiries through strategic Facebook, Instagram, TikTok and LinkedIn campaigns. Monthly management from LKR 50,000; short-term campaigns from LKR 20,000."
       primaryCta={{ label: "Get Your Free Campaign Plan", href: "/social-media-marketing-sri-lanka#campaign-plan" }}
       secondaryCta={{ label: "Chat With BuzzConnect", href: waUrl }}
-      heroHighlights={["Campaigns from LKR 50,000", "Facebook, Instagram, TikTok & LinkedIn", "Content + paid advertising", "Lead generation", "Campaign reporting", "Findit.lk amplification available"]}
+      heroHighlights={["Monthly management from LKR 50,000", "Facebook, Instagram, TikTok & LinkedIn", "Content + paid advertising", "Lead generation", "Campaign reporting", "Findit.lk amplification available"]}
     >
       <SEOHead
         title="Social Media Marketing Sri Lanka | Facebook, Instagram & TikTok | BuzzConnect"
-        description="Social media marketing in Sri Lanka from LKR 50,000. Get strategy, content, paid advertising, lead generation and measurable reporting from BuzzConnect."
+        description="Social media marketing in Sri Lanka from LKR 50,000/month. Get strategy, content, paid advertising, lead generation and measurable reporting from BuzzConnect."
         canonical="/social-media-marketing-sri-lanka"
         keywords="social media marketing Sri Lanka, social media marketing agency Sri Lanka, social media marketing services Sri Lanka, Facebook marketing Sri Lanka, Instagram marketing Sri Lanka"
         breadcrumbs={[{ name: "Home", url: "/" }, { name: "Social Media Marketing", url: "/social-media-marketing-sri-lanka" }]}
-        jsonLd={jsonLd}
+        jsonLd={socialMarketingSchemas}
       />
+
+      <section aria-labelledby="social-marketing-summary" className="mb-12 rounded-2xl border border-accent/25 bg-card p-5 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Social media marketing at a glance</p>
+        <h2 id="social-marketing-summary" className="mt-2 font-heading text-xl sm:text-2xl font-bold">Social Media Marketing Services for Sri Lankan Businesses</h2>
+        <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">Buzz Connect plans and manages social media marketing in Sri Lanka through strategy, content creation, organic publishing and paid advertising. We connect Facebook, Instagram, TikTok and LinkedIn activity to a defined business objective, such as enquiries, bookings or brand awareness. Your proposal confirms the platforms, creative, campaign duration and reporting included.</p>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-3 text-sm">
+          <div><dt className="font-bold">Monthly management</dt><dd className="mt-1 text-muted-foreground">From {socialManagementPlans[0].price} per month. Advertising spend separate.</dd></div>
+          <div><dt className="font-bold">Short-term campaigns</dt><dd className="mt-1 text-muted-foreground">From {socialCampaignPackages[0].price} for one week. Inclusions depend on the bundle.</dd></div>
+          <div><dt className="font-bold">Start with a clear brief</dt><dd className="mt-1 text-muted-foreground">Share your business, audience, offer, location and objective.</dd></div>
+        </dl>
+        <nav aria-label="On this social media marketing page" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-5 text-sm font-semibold">
+          <a href="#social-services" className="text-accent underline underline-offset-4">Services</a><a href="#social-pricing" className="text-accent underline underline-offset-4">Management & campaign prices</a><a href="#campaign-process" className="text-accent underline underline-offset-4">Our process</a><a href="#social-reporting" className="text-accent underline underline-offset-4">Reporting</a><a href="#social-faqs" className="text-accent underline underline-offset-4">FAQs</a><a href="#campaign-plan" className="text-accent underline underline-offset-4">Request a plan</a>
+        </nav>
+      </section>
 
       <Section className="grid lg:grid-cols-[1.05fr_.95fr] gap-8 items-start">
         <div>
@@ -168,7 +163,7 @@ const SocialMediaMarketing = () => {
       </Section>
 
       <Section>
-        <Heading eyebrow="Connected capabilities" title="Our Social Media Marketing Services in Sri Lanka" intro="The right scope combines only the services needed for your objective. Each specialist page explains its process and deliverables in more detail." />
+        <div id="social-services" className="scroll-mt-24"><Heading eyebrow="Connected capabilities" title="Our Social Media Marketing Services in Sri Lanka" intro="The right scope combines only the services needed for your objective. Each specialist page explains its process and deliverables in more detail." /></div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map(([title, copy, objective, to]) => <Link key={title} to={to} className="group p-5 bg-card border border-border rounded-md hover:border-accent transition-colors"><h3 className="font-bold group-hover:text-accent">{title}</h3><p className="text-sm text-muted-foreground mt-2">{copy}</p><p className="text-xs font-semibold text-foreground mt-4">Objective: {objective}</p><ArrowRight className="w-4 h-4 text-accent mt-4" /></Link>)}
         </div>
@@ -195,7 +190,7 @@ const SocialMediaMarketing = () => {
 
       <Section className="grid lg:grid-cols-[1.1fr_.9fr] gap-8 items-start">
         <div><Heading title="What Do You Get When You Work With BuzzConnect?" intro="Depending on the agreed package and scope, deliverables can include the following. Your written proposal confirms exactly what is included." /><div className="grid sm:grid-cols-2 gap-3">{["Strategy and campaign planning", "Content concepts", "Creative production", "Advertising setup", "Audience targeting", "Campaign management", "Optimisation", "Performance reporting", "Campaign consultation", "Multi-channel opportunities"].map((item) => <div key={item} className="flex gap-2 text-sm"><CheckCircle2 className="w-5 h-5 text-accent shrink-0" />{item}</div>)}</div></div>
-        <div className="p-7 bg-primary text-primary-foreground rounded-md"><p className="text-sm text-primary-foreground/70">Starting from</p><p className="text-4xl font-bold text-accent mt-2">LKR 50,000</p><h3 className="font-bold text-xl mt-6">Two separate costs</h3><div className="mt-4 space-y-4"><div><p className="font-semibold">BuzzConnect agency fee</p><p className="text-sm text-primary-foreground/70">Strategy, agreed production, management and reporting scope.</p></div><div><p className="font-semibold">Advertising media spend</p><p className="text-sm text-primary-foreground/70">Budget paid to the advertising platform. This is separate unless a written package explicitly says otherwise.</p></div></div><Button asChild variant="hero" className="mt-6"><Link to="/social-media-packages-sri-lanka">View Social Media Packages <ArrowRight /></Link></Button></div>
+        <div className="p-7 bg-primary text-primary-foreground rounded-md"><p className="text-sm text-primary-foreground/70">Monthly management from</p><p className="text-4xl font-bold text-accent mt-2">LKR 50,000<span className="text-base font-normal text-primary-foreground/70"> / month</span></p><h3 className="font-bold text-xl mt-6">Two separate costs</h3><div className="mt-4 space-y-4"><div><p className="font-semibold">BuzzConnect agency fee</p><p className="text-sm text-primary-foreground/70">Strategy, agreed production, management and reporting scope.</p></div><div><p className="font-semibold">Advertising media spend</p><p className="text-sm text-primary-foreground/70">Budget paid to the advertising platform. This is separate unless a written package explicitly says otherwise.</p></div></div><Button asChild variant="hero" className="mt-6"><Link to="/social-media-packages-sri-lanka">View Social Media Packages <ArrowRight /></Link></Button></div>
       </Section>
 
       <Section>
@@ -227,23 +222,35 @@ const SocialMediaMarketing = () => {
       </Section>
 
       <Section className="grid lg:grid-cols-2 gap-8">
-        <div><Heading title="How Much Should a Business Spend on Social Media Marketing in Sri Lanka?" intro="Plan two budgets: the agency or service fee, and the advertising media spend. BuzzConnect service packages start from LKR 50,000; the suitable media budget depends on industry, geography, objective, audience, competition, campaign duration and desired volume." /><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/social-media-marketing-cost-sri-lanka">Read the cost guide</Link></Button><Button asChild variant="outline"><Link to="/social-media-packages-sri-lanka">Compare packages</Link></Button></div></div>
+        <div><Heading title="How Much Should a Business Spend on Social Media Marketing in Sri Lanka?" intro="Plan two budgets: the agency or service fee, and the advertising media spend. BuzzConnect monthly management starts from LKR 50,000, while short-term campaigns start from LKR 20,000 for one week. For monthly management, the suitable separate media budget depends on industry, geography, objective, audience, competition, campaign duration and desired volume." /><div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/social-media-marketing-cost-sri-lanka">Read the cost guide</Link></Button><Button asChild variant="outline"><Link to="/social-media-packages-sri-lanka">Compare packages</Link></Button></div></div>
         <div><Heading title="How to Choose a Social Media Marketing Agency in Sri Lanka" /><ul className="grid gap-2 text-sm text-muted-foreground">{["Do they understand your industry and customer journey?", "Can they explain the strategy, not only the posting schedule?", "Do they separate advertising spend from agency fees?", "Can they show relevant, verifiable work?", "Do they measure business outcomes?", "Who creates the content and manages the advertising?", "How often do they report and who owns the advertising accounts?", "What happens after launch and how are leads handled?"].map((item) => <li key={item} className="flex gap-2"><Search className="w-4 h-4 text-accent shrink-0 mt-0.5" />{item}</li>)}</ul></div>
       </Section>
 
       <Section>
-        <Heading title="Social Media Marketing Results & Campaign Experience" intro="Verified outcomes should be shown with their objective, strategy, platform, period and measurement context. We will not publish invented results or anonymous claims. Until publishable case-study data is available, the clearly labelled scenarios above show how a campaign can be structured without presenting projections as facts." />
+        <div id="social-pricing" className="scroll-mt-24"><Heading title="Social Media Marketing Packages: Monthly Management or a Campaign?" intro="An ongoing social presence and a time-limited promotion solve different needs. Compare the scope and duration, not just the starting price." /></div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <article className="rounded-xl border border-border bg-card p-6"><h3 className="font-heading text-xl font-bold">Monthly social media management</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Choose this for a regular content calendar, page management, advertising coordination and ongoing reporting. The Starter plan focuses on Facebook and Instagram; higher plans expand the content and platform mix.</p><ul className="mt-5 space-y-3">{socialManagementPlans.map(plan => <li key={plan.name} className="flex flex-wrap justify-between gap-2 border-b border-border pb-3 text-sm"><span>{plan.name}</span><strong>{plan.price} / month</strong></li>)}</ul><p className="mt-4 text-sm text-muted-foreground">Starter includes {socialManagementPlans[0].features.slice(0, 3).join(", ").toLowerCase()}. Advertising media spend is separate from monthly management fees.</p><Link to="/social-media-management-sri-lanka" className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">Explore social media management <ArrowRight className="w-4 h-4" /></Link></article>
+          <article className="rounded-xl border border-border bg-card p-6"><h3 className="font-heading text-xl font-bold">Short-term promotional campaigns</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Choose a defined campaign for a launch, event or seasonal offer. Each bundle has its own content, boost duration and Findit.lk promotion. Direct outreach is included only in selected plans.</p><ul className="mt-5 space-y-3">{socialCampaignPackages.map(plan => <li key={plan.name} className="flex justify-between gap-2 border-b border-border pb-3 text-sm"><span>{plan.name}</span><strong>{plan.price}</strong></li>)}</ul><p className="mt-4 text-sm text-muted-foreground">The one-week bundle includes {socialCampaignPackages[0].features.slice(0, 3).join(", ").toLowerCase()}. Confirm the included boost and any additional spend in your proposal.</p><Link to="/social-media-campaigns-sri-lanka" className="mt-5 inline-flex items-center gap-2 font-semibold text-accent">Explore social media campaigns <ArrowRight className="w-4 h-4" /></Link></article>
+        </div>
+        <Button asChild variant="outline" className="mt-6"><Link to="/social-media-packages-sri-lanka">Compare all social media packages <ArrowRight /></Link></Button>
+      </Section>
+
+      <div id="social-reporting" className="scroll-mt-24 mb-16 sm:mb-24"><GrowthSection route="/social-media-marketing-sri-lanka" /></div>
+
+      <Section>
+        <Heading title="Social Media Marketing Results & Campaign Experience" intro="When comparing campaign results, ask for the objective, campaign dates, platform, advertising spend and how the outcome was measured. A lead count without the offer, budget and follow-up context is not enough to judge whether the same approach suits your business." />
+        <p className="mb-6 max-w-3xl text-muted-foreground leading-relaxed">Ask whether reported leads were qualified and whether bookings or sales were confirmed by the business. The scenarios on this page illustrate campaign planning; they are not client results or forecasts. Share your previous campaign reports during consultation so we can discuss what to retain, test or change.</p>
         <div className="flex flex-wrap gap-3"><Button asChild variant="outline"><Link to="/social-media-marketing-sri-lanka-complete-guide-2026">Read the educational 2026 guide <ArrowRight /></Link></Button><Button asChild variant="outline"><Link to="/lead-generation-sri-lanka">Explore lead generation</Link></Button></div>
       </Section>
 
       <Section>
-        <Heading title="Frequently Asked Questions About Social Media Marketing in Sri Lanka" />
+        <div id="social-faqs" className="scroll-mt-24"><Heading title="Frequently Asked Questions About Social Media Marketing in Sri Lanka" /></div>
         <div className="grid lg:grid-cols-2 gap-4">{faqs.map((faq) => <article key={faq.q} className="p-5 bg-card border border-border rounded-md"><h3 className="font-bold flex gap-2"><MessageCircle className="w-5 h-5 text-accent shrink-0" />{faq.q}</h3><p className="text-sm text-muted-foreground mt-3 leading-relaxed">{faq.a}</p></article>)}</div>
         <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="hero"><a href={waUrl} data-selected-service="Social Media Marketing" target="_blank" rel="noopener noreferrer">Ask BuzzConnect on WhatsApp <MessageCircle /></a></Button><Button asChild variant="outline"><Link to="/social-media-packages-sri-lanka">View packages</Link></Button></div>
       </Section>
 
       <Section className="grid lg:grid-cols-[.8fr_1.2fr] gap-8 p-7 sm:p-10 bg-card border border-border rounded-md scroll-mt-24">
-        <div id="campaign-plan" className="scroll-mt-24"><p className="text-sm font-semibold uppercase text-accent">Free campaign planning request</p><h2 className="text-3xl font-bold mt-2">Ready to Turn Social Media Into a Growth Channel?</h2><p className="text-muted-foreground mt-4">Tell us whether you want more awareness, enquiries, leads, bookings, sales or customers. We’ll use your answers to identify a suitable campaign structure.</p><div className="mt-6 p-4 bg-accent/10 border border-accent/30 rounded-md"><p className="text-sm">BuzzConnect service packages</p><p className="text-2xl font-bold text-accent">From LKR 50,000</p><p className="text-xs text-muted-foreground mt-1">Advertising media spend is separate.</p></div></div>
+        <div id="campaign-plan" className="scroll-mt-24"><p className="text-sm font-semibold uppercase text-accent">Free campaign planning request</p><h2 className="text-3xl font-bold mt-2">Ready to Turn Social Media Into a Growth Channel?</h2><p className="text-muted-foreground mt-4">Tell us whether you want more awareness, enquiries, leads, bookings, sales or customers. We’ll use your answers to identify a suitable campaign structure.</p><div className="mt-6 p-4 bg-accent/10 border border-accent/30 rounded-md"><p className="text-sm">BuzzConnect monthly management</p><p className="text-2xl font-bold text-accent">From LKR 50,000 / month</p><p className="text-xs text-muted-foreground mt-1">Advertising media spend is separate.</p></div></div>
         <SocialCampaignPlanForm />
       </Section>
 
