@@ -26,6 +26,7 @@
 .home-refresh .home-hero-badge > span, .home-refresh .home-visual-label > span { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--accent)); flex-shrink: 0; }
 .home-refresh .home-hero h1 { margin-block: 24px; font-size: clamp(32px, 3.5vw, 46px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .home-refresh .home-hero-copy > p { font-size: 15px; line-height: 1.7; color: hsl(var(--primary-foreground) / .76); max-width: 58ch; }
+.home-refresh .home-hero-copy > .home-hero-services { font-family: 'Space Grotesk',sans-serif; font-size: clamp(19px,2vw,25px); line-height: 1.4; font-weight: 500; color: hsl(var(--primary-foreground)); margin-top: -8px; margin-bottom: 22px; text-wrap: balance; }
 .home-refresh .home-hero-copy > .home-hero-reach { font-size: clamp(20px,2vw,25px); line-height: 1.4; color: hsl(var(--amber-light)); margin-bottom: 20px; text-wrap: balance; }
 .home-refresh .home-hero-reach strong { font-weight: 700; }
 .home-refresh .home-hero-channels { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
