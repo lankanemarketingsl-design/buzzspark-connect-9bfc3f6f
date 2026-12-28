@@ -18,4 +18,5 @@
 - [x] SEO plan of 28 Dec: added sections on main pages, internal links, full page text in built HTML
 - [ ] After release (live site): confirm buzzconnect.lk shows the new text; user requests indexing
 - [x] Rating source confirmed: own client feedback; kept unchanged, Google star limit explained
+- [x] Verify homepage short-term positioning label; preserve H1, metadata and all other hero content.
 
