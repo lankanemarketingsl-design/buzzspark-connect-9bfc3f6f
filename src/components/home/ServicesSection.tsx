@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar, Linkedin } from "lucide-react";
+import { Mail, MessageSquare, Smartphone, Globe, Search, PenTool, Monitor, Package, ArrowRight, Target, Share2, Zap, Radar, Linkedin, MousePointer2, UserRound, Check, Image } from "lucide-react";
 
 const services = [
   {
@@ -100,19 +100,35 @@ const visualKinds: Record<string, string> = {
   "Lead Generation": "lead", "Web Advertising & Banners": "banner", "Programmatic Advertising": "programmatic",
 };
 
+const serviceUses: Record<string, string> = {
+  blast: "Launch your brand across five channels",
+  email: "Send offers directly to email inboxes",
+  sms: "Share time-sensitive offers by text",
+  whatsapp: "Send visual offers on WhatsApp",
+  multi: "Promote one offer across multiple channels",
+  social: "Put your brand in social feeds",
+  seo: "Help customers find you on Google",
+  web: "Give your business an online home",
+  design: "Turn your offer into eye-catching artwork",
+  lead: "Collect enquiries from interested customers",
+  banner: "Display your offer on websites",
+  programmatic: "Place digital ads across publisher sites",
+};
+
 const ServiceIllustration = ({ kind }: { kind: string }) => (
   <div className={`home-service-art home-art-${kind}`} aria-hidden="true">
-    {kind === "email" ? <><div className="home-inbox"><Mail /><div><b>Your next campaign</b><span>Designed to connect.</span></div><span className="home-unread" /></div><div className="home-inbox home-inbox-muted"><Mail /><div><i /><i /></div></div></>
-    : kind === "sms" || kind === "whatsapp" ? <><div className="home-chat">{kind === "sms" ? <Smartphone /> : <MessageSquare />}<span>Your brand. Their inbox.</span></div><div className="home-chat home-chat-reply">Let's start a conversation <span>✓✓</span></div></>
-    : kind === "social" ? <div className="home-platforms">{["Facebook", "Instagram", "TikTok", "LinkedIn"].map((name) => <div key={name}><b>{name === "Facebook" ? "f" : name === "Instagram" ? "◎" : name === "TikTok" ? "♪" : "in"}</b><span>{name}</span></div>)}</div>
+    {kind === "email" ? <><div className="home-inbox"><Mail /><div><b>Inbox · Your business</b><span>Subject: Discover our latest offer</span></div><span className="home-unread" /></div><div className="home-email-preview"><span>EMAIL CAMPAIGN</span><b>A new offer. Just for you.</b><small>Explore the offer <ArrowRight size={12} /></small></div></>
+    : kind === "sms" ? <><div className="home-preview-heading"><Smartphone size={14} /> SMS · Your business</div><div className="home-chat"><span>Our latest offer is here. View details at your-business.lk</span></div><div className="home-message-note"><Check size={13} /> A short text. A clear next step.</div></>
+    : kind === "whatsapp" ? <><div className="home-preview-heading"><MessageSquare size={14} /> WhatsApp · Your business</div><div className="home-whatsapp-preview"><div><Image size={22} /><b>Your latest offer</b></div><span>See our new collection. Message us for details.</span><small>View offer <ArrowRight size={12} /></small></div></>
+    : kind === "social" ? <div className="home-social-preview"><div className="home-social-post"><div><span><UserRound size={15} /></span><b>Your business<small>Sponsored post · Example</small></b></div><div className="home-post-art"><Share2 /><b>Stop the scroll.<br />Show your brand.</b><span>Discover more <ArrowRight size={13} /></span></div><small>Content + advertising + reporting</small></div><div className="home-social-networks">{["Facebook", "Instagram", "TikTok", "LinkedIn"].map((name) => <span key={name}>{name}</span>)}</div></div>
     : kind === "web" ? <div className="home-browser"><div className="home-browser-bar"><i /><i /><i /></div><div className="home-browser-layout"><div><b>Your business,<br />beautifully online.</b><i /></div><span /><span /></div></div>
-    : kind === "seo" ? <div className="home-search-visual"><div><Search />Your business, discovered</div><i /><i /><i /><span>Search visibility · Illustration</span></div>
-    : kind === "design" ? <div className="home-design-shapes"><i /><i /><i /><i /></div>
+    : kind === "seo" ? <div className="home-search-visual"><div><Search />Your service in Sri Lanka</div><div className="home-search-result"><small>your-business.lk</small><b>Your business · Your services</b><p>Help customers discover what you offer.</p></div><span>Search result example · Not a ranking promise</span></div>
+    : kind === "design" ? <div className="home-design-preview"><div className="home-design-toolbar"><PenTool size={14} /><span>Campaign artwork</span></div><div className="home-design-poster"><span>YOUR BRAND</span><b>Make your<br />offer stand out.</b><span className="home-poster-button">Discover more <ArrowRight size={12} /></span><div className="home-poster-shape" /></div><small>Flyers · Social creatives · Motion</small></div>
     : kind === "blast" ? <div className="home-blast-network"><div className="home-blast-center"><Zap /><b>Brand Blast <strong>360</strong></b><span>One campaign. Five channels.</span></div><div className="home-blast-channels">{[{ Icon: Mail, label: "Email" }, { Icon: Share2, label: "Facebook" }, { Icon: Linkedin, label: "LinkedIn" }, { Icon: Globe, label: "Findit.lk" }, { Icon: Radar, label: "Remarketing" }].map(({ Icon, label }) => <div key={label}><Icon /><span>{label}</span></div>)}</div></div>
-    : kind === "multi" ? <div className="home-channel-flow"><span>One campaign</span><ArrowRight /><div>{[Mail, Smartphone, MessageSquare, Globe, Share2].map((Icon, i) => <Icon key={i} />)}</div></div>
-    : kind === "lead" ? <div className="home-simple-art"><Target /><span>Connect with your next customer</span></div>
-    : kind === "banner" ? <div className="home-banner-art"><Globe /><b>Your brand belongs here.</b></div>
-    : <div className="home-publisher-art"><Radar /><span>FindIt.lk</span><span>Studyway.lk</span><span>YouJobs.lk</span></div>}
+    : kind === "multi" ? <div className="home-channel-flow"><span>One offer. Multiple touchpoints.</span><div>{[{ Icon: Mail, label: "Email" }, { Icon: Smartphone, label: "SMS" }, { Icon: MessageSquare, label: "WhatsApp" }, { Icon: Globe, label: "Web" }, { Icon: Share2, label: "Social" }].map(({ Icon, label }) => <span key={label}><Icon /><small>{label}</small></span>)}</div></div>
+    : kind === "lead" ? <div className="home-lead-preview"><div><Target size={18} /><b>Customer enquiry</b><span>Example</span></div><span><UserRound size={14} /> Name & contact details</span><span><MessageSquare size={14} /> Interested in your service</span><small>Campaign → Enquiry → Follow-up</small></div>
+    : kind === "banner" ? <div className="home-banner-preview"><div className="home-preview-heading"><Globe size={14} /> Publisher website · Example</div><div className="home-display-ad"><span>ADVERTISEMENT</span><b>Your brand.<br />Your latest offer.</b><small>Learn more <MousePointer2 size={14} /></small></div><div className="home-page-lines"><i /><i /></div></div>
+    : <div className="home-programmatic-preview"><div><Radar size={19} /><b>Your digital ad</b></div><ArrowRight size={18} /><div className="home-publisher-art"><span>Findit.lk</span><span>Studyway.lk</span><span>YouJobs.lk</span></div><small>One campaign → Publisher placements</small></div>}
   </div>
 );
 
@@ -136,6 +152,7 @@ const ServicesSection = () => {
               <div className="home-service-copy">
                 {kind === "blast" && <span className="home-blast-eyebrow">Your brand. Every channel.</span>}
                 <h3><Link to={s.path}>{s.title}</Link></h3>
+                <div className="home-service-purpose"><s.icon size={16} /><span>{serviceUses[kind]}</span></div>
                 <p>{s.description}</p>
                 <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                 <Link to={s.path} className="home-service-link">Explore {s.title} <ArrowRight size={18} /></Link>
