@@ -92,6 +92,13 @@ const services = [
     description: "Build professional websites that enhance your credibility.",
     path: "/website-design-sri-lanka",
   },
+  {
+    icon: Search,
+    title: "Google Ads",
+    bullets: ["Search, Display & YouTube campaigns", "Keyword & location targeting", "Budget management", "Conversion tracking & reporting"],
+    description: "Reach people searching for your products or services with targeted paid campaigns.",
+    path: "/google-ads-sri-lanka",
+  },
 ];
 
 const visualKinds: Record<string, string> = {
@@ -99,6 +106,7 @@ const visualKinds: Record<string, string> = {
   "Brand Blast 360": "blast", "Multi Channel Marketing": "multi", "Social Media Marketing": "social",
   "SEO Services": "seo", "Website Designing": "web", "Graphic Designing": "design",
   "Lead Generation": "lead", "Web Advertising & Banners": "banner", "Programmatic Advertising": "programmatic",
+  "Google Ads": "googleads",
 };
 
 const serviceUses: Record<string, string> = {
@@ -109,6 +117,7 @@ const serviceUses: Record<string, string> = {
   multi: "Promote one offer across multiple channels",
   social: "Put your brand in social feeds",
   seo: "Help customers find you on Google",
+  googleads: "Turn relevant searches into customer enquiries",
   web: "Give your business an online home",
   design: "Turn your offer into eye-catching artwork",
   lead: "Collect enquiries from interested customers",
@@ -124,6 +133,7 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
     : kind === "social" ? <div className="home-social-preview"><div className="home-social-post"><div><span><UserRound size={15} /></span><b>Your business<small>Sponsored post · Example</small></b></div><div className="home-post-art"><Share2 /><b>Stop the scroll.<br />Show your brand.</b><span>Discover more <ArrowRight size={13} /></span></div><small>Content + advertising + reporting</small></div><div className="home-social-networks">{["Facebook", "Instagram", "TikTok", "LinkedIn"].map((name) => <span key={name}>{name}</span>)}</div></div>
     : kind === "web" ? <div className="home-browser"><div className="home-browser-bar"><i /><i /><i /></div><div className="home-browser-layout"><div><b>Your business,<br />beautifully online.</b><i /></div><span /><span /></div></div>
     : kind === "seo" ? <div className="home-search-visual"><div><Search />Your service in Sri Lanka</div><div className="home-search-result"><small>your-business.lk</small><b>Your business · Your services</b><p>Help customers discover what you offer.</p></div><span>Search result example · Not a ranking promise</span></div>
+    : kind === "googleads" ? <div className="home-search-visual"><div><Search />Find your next customer</div><div className="home-search-result"><small>Sponsored · your-business.lk</small><b>Your service. When they need it.</b><p>Explore your offer and enquire today.</p></div><span>Paid search ad example · Results vary</span></div>
     : kind === "design" ? <div className="home-design-preview"><div className="home-design-toolbar"><PenTool size={14} /><span>Campaign artwork</span></div><div className="home-design-poster"><span>YOUR BRAND</span><b>Make your<br />offer stand out.</b><span className="home-poster-button">Discover more <ArrowRight size={12} /></span><div className="home-poster-shape" /></div><small>Flyers · Social creatives · Motion</small></div>
     : kind === "blast" ? <div className="home-blast-network"><div className="home-blast-center"><Zap /><b>Brand Blast <strong>360</strong></b><span>One campaign. Five channels.</span></div><div className="home-blast-channels">{[{ Icon: Mail, label: "Email" }, { Icon: Share2, label: "Facebook" }, { Icon: Linkedin, label: "LinkedIn" }, { Icon: Globe, label: "Findit.lk" }, { Icon: Radar, label: "Remarketing" }].map(({ Icon, label }) => <div key={label}><Icon /><span>{label}</span></div>)}</div></div>
     : kind === "multi" ? <div className="home-channel-flow"><span>One offer. Multiple touchpoints.</span><div>{[{ Icon: Mail, label: "Email" }, { Icon: Smartphone, label: "SMS" }, { Icon: MessageSquare, label: "WhatsApp" }, { Icon: Globe, label: "Web" }, { Icon: Share2, label: "Social" }].map(({ Icon, label }) => <span key={label}><Icon /><small>{label}</small></span>)}</div></div>
@@ -134,7 +144,7 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
 );
 
 const ServicesSection = () => {
-  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
+  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "Google Ads", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
   return (
     <section id="services" className="home-services">
       <div className="container mx-auto px-4">
