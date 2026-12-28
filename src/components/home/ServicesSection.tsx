@@ -144,16 +144,16 @@ const ServiceIllustration = ({ kind }: { kind: string }) => (
 );
 
 const ServicesSection = () => {
-  const order = ["Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Multi Channel Marketing", "Social Media Marketing", "Google Ads", "SEO Services", "Website Designing", "Graphic Designing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
+  const order = ["Social Media Marketing", "Email Marketing", "SMS Marketing", "WhatsApp Marketing", "Google Ads", "SEO Services", "Website Designing", "Graphic Designing", "Multi Channel Marketing", "Lead Generation", "Web Advertising & Banners", "Programmatic Advertising"];
   return (
     <section id="services" className="home-services">
       <div className="container mx-auto px-4">
         <div className="home-section-heading">
           <span className="home-eyebrow">Our Services</span>
           <h2>Complete Digital Marketing Solutions</h2>
-          <p>From email marketing Sri Lanka to SMS marketing Sri Lanka and WhatsApp marketing Sri Lanka — everything you need to grow your business</p>
+          <p>From social media and email marketing Sri Lanka to SMS, WhatsApp, Google Ads and SEO — find the right service for your business.</p>
         </div>
-        <nav className="home-service-nav" aria-label="Explore homepage services"><a href="#home-service-email"><Package size={16} />Browse all services</a><a href="#home-brand-blast"><Zap size={16} />Brand Blast 360</a><a href="#home-social-campaign"><Share2 size={16} />Social Campaigns</a></nav>
+        <nav className="home-service-nav" aria-label="Explore homepage services"><a href="#home-service-social"><Package size={16} />Browse all services</a><a href="#home-brand-blast"><Zap size={16} />Brand Blast 360</a><a href="#home-social-campaign"><Share2 size={16} />Social Campaigns</a></nav>
         <div className="home-service-grid">
           <article id="home-brand-blast" className="home-blast-product" aria-labelledby="home-blast-title">
             <div className="home-blast-product-copy">
@@ -175,10 +175,34 @@ const ServicesSection = () => {
             </div>
             <div className="home-blast-industry-row"><div><b>Find the campaign for your industry</b><span>One product. An offer tailored to your business.</span></div><div>{[{ id: "hotel", label: "Hotels" }, { id: "retail", label: "Retail" }, { id: "real", label: "Real estate" }, { id: "edu", label: "Education" }, { id: "food", label: "Restaurants" }, { id: "biz", label: "B2B services" }].map(({ id, label }) => <Link key={id} to={industryRouteById[id]}>{label}<ArrowRight size={12} /></Link>)}<Link to="/brand-blast-360">All industries <ArrowRight size={12} /></Link></div></div>
           </article>
-          <article id="home-social-campaign" className="home-social-campaign" aria-labelledby="home-social-campaign-title">
+          {order.map((title) => {
+            const s = services.find((item) => item.title === title)!;
+            const kind = visualKinds[title];
+            return <article id={`home-service-${kind}`} key={s.title} className={`home-service-card home-service-${kind}${["lead", "banner", "programmatic", "multi"].includes(kind) ? " home-service-compact" : ""}`}>
+              {s.highlight && <span className="home-popular">{kind === "blast" ? "Featured campaign" : "Popular"}</span>}
+              <header className="home-service-title"><span className="home-service-title-icon"><s.icon size={21} /></span><h3><Link to={s.path}>{s.title}</Link></h3></header>
+              <ServiceIllustration kind={kind} />
+              <div className="home-service-copy">
+                <div className="home-service-purpose"><s.icon size={16} /><span>{serviceUses[kind]}</span></div>
+                <p>{s.description}</p>
+                <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                <Link to={s.path} className="home-service-link">Explore {s.title} <ArrowRight size={18} /></Link>
+              </div>
+            </article>;
+          })}
+        </div>
+        <div className="home-service-help"><div><strong>Not sure where to start?</strong><p>Browse individual services or explore a coordinated campaign for your next offer.</p></div><Link to="/brand-blast-360">Explore Brand Blast 360 <ArrowRight size={16} /></Link><Link to="/contact-us">Free Consultation <ArrowRight size={16} /></Link></div>
+      </div>
+    </section>
+  );
+};
+
+export const SocialCampaignSection = () => (
+  <section className="home-social-feature" aria-label="Social Media Marketing Campaigns"><div className="container mx-auto px-4">
+    <article id="home-social-campaign" className="home-social-campaign" aria-labelledby="home-social-campaign-title">
             <div className="home-social-campaign-copy">
               <span className="home-social-campaign-label"><Share2 size={15} /> Social-first. Supported across channels.</span>
-              <h3 id="home-social-campaign-title"><Link to="/social-media-campaigns-sri-lanka">Social Media Marketing Campaigns</Link></h3>
+              <h2 id="home-social-campaign-title"><Link to="/social-media-campaigns-sri-lanka">Social Media Marketing Campaigns</Link></h2>
               <p className="home-social-campaign-promise">One offer.<br /><strong>More ways to get noticed.</strong></p>
               <p>Start with a boosted social campaign, add Findit.lk visibility, and reinforce the same offer through email, SMS and WhatsApp to opted-in contacts with selected packages.</p>
               <ul><li><Check size={15} /> Creative and targeting built around your offer</li><li><Check size={15} /> Social boosting plus Findit.lk promotion</li><li><Check size={15} /> Direct outreach and remarketing in selected plans</li></ul>
@@ -197,25 +221,7 @@ const ServicesSection = () => {
               <small className="home-social-campaign-caption">Supporting channels shown across available plans—not every channel in every package.</small>
             </div>
           </article>
-          {order.map((title) => {
-            const s = services.find((item) => item.title === title)!;
-            const kind = visualKinds[title];
-            return <article id={`home-service-${kind}`} key={s.title} className={`home-service-card home-service-${kind}`}>
-              {s.highlight && <span className="home-popular">{kind === "blast" ? "Featured campaign" : "Popular"}</span>}
-              <header className="home-service-title"><span className="home-service-title-icon"><s.icon size={21} /></span><h3><Link to={s.path}>{s.title}</Link></h3></header>
-              <ServiceIllustration kind={kind} />
-              <div className="home-service-copy">
-                <div className="home-service-purpose"><s.icon size={16} /><span>{serviceUses[kind]}</span></div>
-                <p>{s.description}</p>
-                <ul>{s.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                <Link to={s.path} className="home-service-link">Explore {s.title} <ArrowRight size={18} /></Link>
-              </div>
-            </article>;
-          })}
-        </div>
-      </div>
-    </section>
-  );
-};
+  </div></section>
+);
 
 export default ServicesSection;

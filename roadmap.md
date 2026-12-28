@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Rearrange and refine the homepage from the new agency reference; preserve customer-logo appearance.
+- [x] Check section order, service links, FAQs and desktop/mobile presentation.
+
 - [x] Apply and verify the approved homepage title, separate reach line and description; preserve search metadata and other opening content.
 
 - [x] Refresh Social Media Campaigns with an inviting preview and package links.

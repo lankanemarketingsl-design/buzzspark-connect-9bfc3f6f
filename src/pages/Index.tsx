@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "@/components/home/homepage.css";
 import HeroSection from "@/components/home/HeroSection";
 import IntroductionSection from "@/components/home/IntroductionSection";
-import ServicesSection from "@/components/home/ServicesSection";
+import ServicesSection, { SocialCampaignSection } from "@/components/home/ServicesSection";
 import AboutSection from "@/components/home/AboutSection";
 import { priorityTargets } from "@/data/priorityLinks";
 import WhyUsSection from "@/components/home/WhyUsSection";
@@ -122,11 +122,12 @@ const Index = () => {
       <HeroSection />
       <TrustStrip />
       <ServicesSection />
+      <LogoCarousel />
+      <SocialCampaignSection />
       <IndustriesSection />
       <IntroductionSection />
       <AboutSection />
       <BrandAwarenessWidget />
-      <LogoCarousel />
       <TestimonialsSection />
       <CompetitorComparison />
       <WhyUsSection faqs={homeFaqs} />
