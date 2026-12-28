@@ -130,7 +130,7 @@ const Index = () => {
       <TestimonialsSection />
       <CompetitorComparison />
       <WhyUsSection faqs={homeFaqs} />
-      <nav aria-label="Popular services and guides" className="container mx-auto max-w-4xl px-4 py-8 text-center">
+      <nav aria-label="Popular services and guides" className="home-popular-guides container mx-auto max-w-4xl px-4 py-8 text-center">
         <p className="font-heading text-base font-bold text-foreground mb-4">Popular services and guides</p>
         <ul className="flex flex-wrap justify-center gap-2">
           {priorityTargets.filter((t) => t.from.includes("/")).map((t) => (

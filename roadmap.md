@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Refresh Social Media Campaigns with an inviting preview and package links.
+- [x] Polish homepage service cards and remaining sections without changing search metadata or contact behaviour.
+- [x] Verify the full homepage and campaign links on desktop, tablet and mobile.
+- [x] Prioritize browsing individual services in homepage guidance, as requested.
+
 - [x] SEO internal links: topic-grouped hub, relevant service cross-links, article support and matching static HTML
 - [x] Money pages cluster: 10 new pages (web dev, SEO, SMS, social companies), price on request
 - [x] Internal link plan: header, footer, sideways links, article links, BB360 line

@@ -153,8 +153,9 @@ const ServicesSection = () => {
           <h2>Complete Digital Marketing Solutions</h2>
           <p>From email marketing Sri Lanka to SMS marketing Sri Lanka and WhatsApp marketing Sri Lanka — everything you need to grow your business</p>
         </div>
+        <nav className="home-service-nav" aria-label="Explore homepage services"><a href="#home-service-email"><Package size={16} />Browse all services</a><a href="#home-brand-blast"><Zap size={16} />Brand Blast 360</a><a href="#home-social-campaign"><Share2 size={16} />Social Campaigns</a></nav>
         <div className="home-service-grid">
-          <article className="home-blast-product" aria-labelledby="home-blast-title">
+          <article id="home-brand-blast" className="home-blast-product" aria-labelledby="home-blast-title">
             <div className="home-blast-product-copy">
               <span className="home-blast-product-label"><Zap size={15} /> The short-term brand awareness boost</span>
               <h3 id="home-blast-title"><Link to="/brand-blast-360">Brand Blast <strong>360</strong></Link></h3>
@@ -174,18 +175,23 @@ const ServicesSection = () => {
             </div>
             <div className="home-blast-industry-row"><div><b>Find the campaign for your industry</b><span>One product. An offer tailored to your business.</span></div><div>{[{ id: "hotel", label: "Hotels" }, { id: "retail", label: "Retail" }, { id: "real", label: "Real estate" }, { id: "edu", label: "Education" }, { id: "food", label: "Restaurants" }, { id: "biz", label: "B2B services" }].map(({ id, label }) => <Link key={id} to={industryRouteById[id]}>{label}<ArrowRight size={12} /></Link>)}<Link to="/brand-blast-360">All industries <ArrowRight size={12} /></Link></div></div>
           </article>
-          <article className="home-social-campaign" aria-labelledby="home-social-campaign-title">
+          <article id="home-social-campaign" className="home-social-campaign" aria-labelledby="home-social-campaign-title">
             <div className="home-social-campaign-copy">
               <span className="home-social-campaign-label"><Share2 size={15} /> Social-first. Supported across channels.</span>
               <h3 id="home-social-campaign-title"><Link to="/social-media-campaigns-sri-lanka">Social Media Marketing Campaigns</Link></h3>
               <p className="home-social-campaign-promise">One offer.<br /><strong>More ways to get noticed.</strong></p>
               <p>Start with a boosted social campaign, add Findit.lk visibility, and reinforce the same offer through email, SMS and WhatsApp to opted-in contacts with selected packages.</p>
               <ul><li><Check size={15} /> Creative and targeting built around your offer</li><li><Check size={15} /> Social boosting plus Findit.lk promotion</li><li><Check size={15} /> Direct outreach and remarketing in selected plans</li></ul>
-              <div className="home-social-campaign-actions"><Link to="/social-media-campaigns-sri-lanka" className="home-social-campaign-cta">Explore Social Campaigns <ArrowRight size={18} /></Link><Link to="/social-media-packages-sri-lanka">Compare campaign packages <ArrowRight size={15} /></Link></div>
+              <div className="home-social-duration"><span>Choose your campaign duration</span><Link to="/social-media-packages-sri-lanka">1 Week</Link><Link to="/social-media-packages-sri-lanka">2 Weeks</Link><Link to="/social-media-packages-sri-lanka">3 Weeks</Link><Link to="/social-media-packages-sri-lanka">4 Weeks</Link></div>
+              <div className="home-social-campaign-actions"><Link to="/social-media-campaigns-sri-lanka" className="home-social-campaign-cta">See inside Social Campaigns <ArrowRight size={18} /></Link><Link to="/social-media-packages-sri-lanka">Compare campaign packages <ArrowRight size={15} /></Link></div>
               <small>Channel mix depends on the package. Email, SMS and WhatsApp outreach is included in the 3- and 4-week plans; results vary.</small>
             </div>
             <div className="home-social-campaign-visual">
-              <div className="home-social-campaign-offer"><span><Share2 size={18} /> YOUR CAMPAIGN</span><b>Your brand.<br />Your latest offer.</b><small>One message. A coordinated campaign.</small></div>
+              <Link to="/social-media-campaigns-sri-lanka" className="home-social-preview-link" aria-label="Preview the Social Media Marketing Campaign">
+              <div className="home-social-ad-header"><span><UserRound size={18} /></span><div><b>Your business</b><small>Sponsored campaign · Example</small></div><Share2 size={18} /></div>
+              <div className="home-social-campaign-offer"><span><Share2 size={18} /> SOCIAL-FIRST. MULTI-CHANNEL.</span><b>Your offer.<br /><em>Beyond the scroll.</em></b><small>One message. A coordinated campaign.</small><span className="home-social-ad-button">Discover the campaign <ArrowRight size={16} /></span></div>
+              <div className="home-social-ad-footer"><span>Creative + targeting + amplification</span><ArrowRight size={18} /></div>
+              </Link>
               <div className="home-social-campaign-connector"><ArrowRight size={17} /><span>Boost + amplify + follow up</span></div>
               <div className="home-social-campaign-channels">{[{ Icon: Share2, label: "Social ads", detail: "Boost your offer" }, { Icon: Globe, label: "Findit.lk", detail: "Add visibility" }, { Icon: Mail, label: "Email", detail: "Reach opted-in inboxes" }, { Icon: Smartphone, label: "SMS", detail: "Send a timely reminder" }, { Icon: MessageSquare, label: "WhatsApp", detail: "Share a visual offer" }, { Icon: Radar, label: "Remarketing", detail: "Reconnect with interest" }].map(({ Icon, label, detail }) => <div key={label}><Icon size={20} /><b>{label}</b><span>{detail}</span></div>)}</div>
               <small className="home-social-campaign-caption">Supporting channels shown across available plans—not every channel in every package.</small>
@@ -194,7 +200,7 @@ const ServicesSection = () => {
           {order.map((title) => {
             const s = services.find((item) => item.title === title)!;
             const kind = visualKinds[title];
-            return <article key={s.title} className={`home-service-card home-service-${kind}`}>
+            return <article id={`home-service-${kind}`} key={s.title} className={`home-service-card home-service-${kind}`}>
               {s.highlight && <span className="home-popular">{kind === "blast" ? "Featured campaign" : "Popular"}</span>}
               <header className="home-service-title"><span className="home-service-title-icon"><s.icon size={21} /></span><h3><Link to={s.path}>{s.title}</Link></h3></header>
               <ServiceIllustration kind={kind} />
