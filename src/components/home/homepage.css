@@ -25,9 +25,9 @@
 .home-refresh .home-hero-badge { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 11px 16px; border-radius: 18px; border: 1px solid hsl(var(--accent) / .75); background: hsl(var(--accent) / .17); color: hsl(var(--amber-light)); font-size: 15px; font-weight: 800; line-height: 1.45; letter-spacing: .015em; box-shadow: 0 0 24px hsl(var(--accent) / .12); }
 .home-refresh .home-hero-badge > span, .home-refresh .home-visual-label > span { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--accent)); flex-shrink: 0; }
 .home-refresh .home-hero h1 { margin-block: 24px; font-size: clamp(32px, 3.5vw, 46px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-.home-refresh .home-hero h1 > span { display: block; font-size: .62em; line-height: 1.4; letter-spacing: -.015em; font-weight: 600; margin-bottom: 18px; color: hsl(var(--primary-foreground) / .96); }
-.home-refresh .home-hero h1 strong { color: hsl(var(--accent)); font-weight: 700; }
 .home-refresh .home-hero-copy > p { font-size: 15px; line-height: 1.7; color: hsl(var(--primary-foreground) / .76); max-width: 58ch; }
+.home-refresh .home-hero-copy > .home-hero-reach { font-size: clamp(20px,2vw,25px); line-height: 1.4; color: hsl(var(--amber-light)); margin-bottom: 20px; text-wrap: balance; }
+.home-refresh .home-hero-reach strong { font-weight: 700; }
 .home-refresh .home-hero-channels { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
 .home-refresh .home-hero-channels a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; min-height: 38px; border: 1px solid hsl(var(--primary-foreground) / .14); border-radius: 99px; background: hsl(var(--primary-foreground) / .05); font-size: 12px; transition: background .2s; }
 .home-refresh .home-hero-channels a:hover { background: hsl(var(--primary-foreground) / .13); }

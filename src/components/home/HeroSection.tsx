@@ -27,8 +27,9 @@ const HeroSection = () => (
       <div className="home-hero-layout">
         <div className="home-hero-copy">
           <span className="home-hero-badge"><span />No.1 Short-Term Marketing Company in Sri Lanka</span>
-          <h1><span>#1 Email Marketing, SMS Marketing, WhatsApp Marketing &amp; Social Media Marketing Company in Sri Lanka —</span>{" "}<strong>reach 1,000,000+ real people in 24 hours, on every channel</strong>.</h1>
-          <p>Buzz Connect is a leading multi-channel marketing platform in Sri Lanka, offering Email Marketing, SMS Marketing, and WhatsApp Marketing solutions combined with Findit.lk to help businesses expand reach, improve customer engagement, and drive targeted marketing results.</p>
+          <h1>Email, SMS, WhatsApp &amp; Social Media Marketing Company in Sri Lanka</h1>
+          <p className="home-hero-reach"><strong>Reach 1,000,000+ contacts across our channels in as little as 24 hours.</strong></p>
+          <p>Buzz Connect runs fast, short-term campaigns that put your offer in front of the right people. We combine email marketing, SMS marketing, WhatsApp marketing and social media marketing in Sri Lanka with Findit.lk to extend your reach. Trusted by 1,500+ clients since 2014.</p>
           <div className="home-hero-channels">{channels.map((ch) => <Link key={ch.label} to={ch.path}><ch.icon size={15} />{ch.label}</Link>)}</div>
           <div className="home-hero-actions">
             <a data-selected-service="your services" href="https://wa.me/94771437707?text=Hi%20Buzz%20Connect%2C%20I%27m%20interested%20in%20your%20marketing%20services." target="_blank" rel="noopener noreferrer"><Button variant="hero" size="lg">Start Your Campaign <ArrowRight className="ml-2 w-4 h-4" /></Button></a>

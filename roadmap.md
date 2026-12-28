@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Apply and verify the approved homepage title, separate reach line and description; preserve search metadata and other opening content.
+
 - [x] Refresh Social Media Campaigns with an inviting preview and package links.
 - [x] Polish homepage service cards and remaining sections without changing search metadata or contact behaviour.
 - [x] Verify the full homepage and campaign links on desktop, tablet and mobile.
