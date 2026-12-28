@@ -31,11 +31,11 @@ const HeroSection = () => (
           <p className="home-hero-services">Digital marketing company in Sri Lanka — with Google Ads, SEO and web services</p>
           <p className="home-hero-reach"><strong>Reach 1,000,000+ contacts across our channels in as little as 24 hours.</strong></p>
           <p>One team for your whole online presence: always-on social media, search and web, plus fast, short-term campaigns that put your offer in front of the right people. We combine it all with Findit.lk to extend your reach. Trusted by 1,500+ clients since 2014.</p>
-          <div className="home-hero-channels">{channels.map((ch) => <Link key={ch.label} to={ch.path}><ch.icon size={15} />{ch.label}</Link>)}</div>
           <div className="home-hero-actions">
             <a data-selected-service="your services" href="https://wa.me/94771437707?text=Hi%20Buzz%20Connect%2C%20I%27m%20interested%20in%20your%20marketing%20services." target="_blank" rel="noopener noreferrer"><Button variant="hero" size="lg">Start Your Campaign <ArrowRight className="ml-2 w-4 h-4" /></Button></a>
             <Link to="/contact-us"><Button variant="hero-outline" size="lg"><PhoneCall className="mr-2 w-4 h-4" />Free Consultation</Button></Link>
           </div>
+          <div className="home-hero-channels">{channels.map((ch) => <Link key={ch.label} to={ch.path}><ch.icon size={15} />{ch.label}</Link>)}</div>
           <div className="home-hero-discover"><span>Find the right service for your business</span><a href="#services">Browse all services <ArrowRight size={14} /></a><a href="#home-brand-blast">Brand Blast 360 <ArrowRight size={14} /></a><a href="#home-social-campaign">Social Media Campaigns <ArrowRight size={14} /></a></div>
         </div>
         <div className="home-hero-visual"><div className="home-visual-label"><span />ONE MESSAGE. EVERY CHANNEL.</div><HeroDistributionCard /></div>
