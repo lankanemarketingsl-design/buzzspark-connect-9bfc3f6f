@@ -13,3 +13,4 @@
 - [x] Restore homepage trusted-brand carousel to its previous appearance; add and verify the reference’s full FAQ.
 
 - [x] Feature Brand Blast 360 and group homepage Q&A by topic; verify desktop/mobile and preserve trusted-brand carousel.
+- [x] Add and verify a social campaign card with Findit.lk and coordinated supporting channels; retain Brand Blast 360 as the main product.

@@ -159,6 +159,23 @@ const ServicesSection = () => {
             </div>
             <div className="home-blast-industry-row"><div><b>Find the campaign for your industry</b><span>One product. An offer tailored to your business.</span></div><div>{[{ id: "hotel", label: "Hotels" }, { id: "retail", label: "Retail" }, { id: "real", label: "Real estate" }, { id: "edu", label: "Education" }, { id: "food", label: "Restaurants" }, { id: "biz", label: "B2B services" }].map(({ id, label }) => <Link key={id} to={industryRouteById[id]}>{label}<ArrowRight size={12} /></Link>)}<Link to="/brand-blast-360">All industries <ArrowRight size={12} /></Link></div></div>
           </article>
+          <article className="home-social-campaign" aria-labelledby="home-social-campaign-title">
+            <div className="home-social-campaign-copy">
+              <span className="home-social-campaign-label"><Share2 size={15} /> Social-first. Supported across channels.</span>
+              <h3 id="home-social-campaign-title"><Link to="/social-media-campaigns-sri-lanka">Social Media Marketing Campaigns</Link></h3>
+              <p className="home-social-campaign-promise">One offer.<br /><strong>More ways to get noticed.</strong></p>
+              <p>Start with a boosted social campaign, add Findit.lk visibility, and reinforce the same offer through email, SMS and WhatsApp to opted-in contacts with selected packages.</p>
+              <ul><li><Check size={15} /> Creative and targeting built around your offer</li><li><Check size={15} /> Social boosting plus Findit.lk promotion</li><li><Check size={15} /> Direct outreach and remarketing in selected plans</li></ul>
+              <div className="home-social-campaign-actions"><Link to="/social-media-campaigns-sri-lanka" className="home-social-campaign-cta">Explore Social Campaigns <ArrowRight size={18} /></Link><Link to="/social-media-packages-sri-lanka">Compare campaign packages <ArrowRight size={15} /></Link></div>
+              <small>Channel mix depends on the package. Email, SMS and WhatsApp outreach is included in the 3- and 4-week plans; results vary.</small>
+            </div>
+            <div className="home-social-campaign-visual">
+              <div className="home-social-campaign-offer"><span><Share2 size={18} /> YOUR CAMPAIGN</span><b>Your brand.<br />Your latest offer.</b><small>One message. A coordinated campaign.</small></div>
+              <div className="home-social-campaign-connector"><ArrowRight size={17} /><span>Boost + amplify + follow up</span></div>
+              <div className="home-social-campaign-channels">{[{ Icon: Share2, label: "Social ads", detail: "Boost your offer" }, { Icon: Globe, label: "Findit.lk", detail: "Add visibility" }, { Icon: Mail, label: "Email", detail: "Reach opted-in inboxes" }, { Icon: Smartphone, label: "SMS", detail: "Send a timely reminder" }, { Icon: MessageSquare, label: "WhatsApp", detail: "Share a visual offer" }, { Icon: Radar, label: "Remarketing", detail: "Reconnect with interest" }].map(({ Icon, label, detail }) => <div key={label}><Icon size={20} /><b>{label}</b><span>{detail}</span></div>)}</div>
+              <small className="home-social-campaign-caption">Supporting channels shown across available plans—not every channel in every package.</small>
+            </div>
+          </article>
           {order.map((title) => {
             const s = services.find((item) => item.title === title)!;
             const kind = visualKinds[title];
