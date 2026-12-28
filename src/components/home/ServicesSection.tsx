@@ -156,16 +156,21 @@ const ServicesSection = () => {
         <div className="home-service-grid">
           <article className="home-blast-product" aria-labelledby="home-blast-title">
             <div className="home-blast-product-copy">
-              <span className="home-blast-product-label"><Zap size={15} /> Our flagship awareness campaign</span>
+              <span className="home-blast-product-label"><Zap size={15} /> The short-term brand awareness boost</span>
               <h3 id="home-blast-title"><Link to="/brand-blast-360">Brand Blast <strong>360</strong></Link></h3>
-              <p className="home-blast-product-promise">Your next offer.<br /><strong>A bigger spotlight.</strong></p>
+              <p className="home-blast-product-promise">One campaign.<br /><strong>Five ways to get noticed.</strong></p>
               <p className="home-blast-product-intro">A quick brand-awareness boost for your business. Promote a launch, seasonal offer or event across five coordinated channels—not just one social post.</p>
-              <div className="home-blast-product-actions"><Link to="/brand-blast-360" className="home-blast-product-cta">Explore Brand Blast 360 <ArrowRight size={19} /></Link><span>Starting from <b>LKR 15,000</b></span></div>
+              <ul className="home-blast-preview-list"><li><Check size={16} /> See how the five channels work together</li><li><Check size={16} /> Compare packages and what’s included</li><li><Check size={16} /> Find a campaign for your industry</li></ul>
+              <div className="home-blast-product-actions"><Link to="/brand-blast-360" className="home-blast-product-cta">See what’s inside Brand Blast 360 <ArrowRight size={19} /></Link><span>Starting from <b>LKR 15,000</b></span></div>
               <small className="home-blast-product-note">Launch follows approved artwork and payment. Results vary by offer and audience.</small>
             </div>
             <div className="home-blast-product-visual">
-              <div className="home-blast-spotlight" aria-hidden="true"><span>ONE OFFER. FIVE CHANNELS.</span><div><Zap /><b>360<span>BRAND AWARENESS BOOST</span></b></div><p>Get seen beyond your followers.</p></div>
-              <div className="home-blast-product-channels">{[{ Icon: Mail, label: "Email" }, { Icon: Share2, label: "Facebook" }, { Icon: Linkedin, label: "LinkedIn" }, { Icon: Globe, label: "Findit.lk" }, { Icon: Radar, label: "Remarketing" }].map(({ Icon, label }) => <span key={label}><Icon size={17} />{label}</span>)}</div>
+              <Link to="/brand-blast-360" className="home-blast-campaign-preview" aria-label="Preview the Brand Blast 360 campaign">
+                <div className="home-blast-preview-top"><span><Zap size={14} /> CAMPAIGN SNAPSHOT</span><span>01 offer / 05 channels</span></div>
+                <div className="home-blast-spotlight"><span>YOUR BRAND. YOUR NEXT BIG OFFER.</span><div><b>360<span>BRAND AWARENESS BOOST</span></b><Zap /></div><p>A launch. A seasonal offer. An event.</p></div>
+                <div className="home-blast-product-channels">{[{ Icon: Mail, label: "Email", detail: "Into inboxes" }, { Icon: Share2, label: "Facebook", detail: "Into social feeds" }, { Icon: Linkedin, label: "LinkedIn", detail: "In front of professionals" }, { Icon: Globe, label: "Findit.lk", detail: "Across discovery pages" }, { Icon: Radar, label: "Remarketing", detail: "Reconnect with interest" }].map(({ Icon, label, detail }, index) => <span key={label}><i>0{index + 1}</i><Icon size={19} /><b>{label}<small>{detail}</small></b></span>)}</div>
+                <div className="home-blast-preview-footer"><span>Open the full campaign breakdown</span><ArrowRight size={20} /></div>
+              </Link>
             </div>
             <div className="home-blast-industry-row"><div><b>Find the campaign for your industry</b><span>One product. An offer tailored to your business.</span></div><div>{[{ id: "hotel", label: "Hotels" }, { id: "retail", label: "Retail" }, { id: "real", label: "Real estate" }, { id: "edu", label: "Education" }, { id: "food", label: "Restaurants" }, { id: "biz", label: "B2B services" }].map(({ id, label }) => <Link key={id} to={industryRouteById[id]}>{label}<ArrowRight size={12} /></Link>)}<Link to="/brand-blast-360">All industries <ArrowRight size={12} /></Link></div></div>
           </article>
