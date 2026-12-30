@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Replace the public privacy policy with the uploaded formal notice; preserve unsubscribe and advertising-choice tools.
+- [x] Verify the policy in the browser, tests and generated static HTML.
 - [x] Improve the social media marketing page’s direct answers, pricing clarity, reporting and supporting links.
 - [x] Keep social media Service and existing FAQ information consistent in browser and static HTML; verify desktop/mobile and relevant tests.
 - [ ] Awaiting user: publishable social media campaign evidence for a real case study.
